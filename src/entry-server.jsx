@@ -5,12 +5,16 @@ import LocaleProvider from './i18n/LocaleProvider';
 import { RouteContext } from './RouteContext';
 import { getMeta, getRoute, routes } from './routes';
 import { buildSchema, schemaScript } from './seo/schema';
+import { buildLlmsTxt } from './seo/llms';
 import en from './i18n/en';
 import ru from './i18n/ru';
 
 export { routes };
 
 const dictionaries = { en, ru };
+
+/** Text of /llms.txt, from the same copy as the pages. */
+export const llmsTxt = () => buildLlmsTxt(dictionaries);
 
 /**
  * Build-time render of one page to static HTML (see scripts/prerender.mjs),

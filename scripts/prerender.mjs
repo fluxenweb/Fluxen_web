@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = `${root}dist`;
 const ssrDir = `${root}dist-ssr`;
 
-const { render } = await import(pathToFileURL(`${ssrDir}/entry-server.js`).href);
+const { render, llmsTxt } = await import(pathToFileURL(`${ssrDir}/entry-server.js`).href);
 const template = await readFile(`${dist}/index.html`, 'utf8');
 const marker = '<div id="root"></div>';
 
@@ -78,5 +78,8 @@ for (const route of routes) {
   await writeFile(`${dir}/index.html`, page);
   console.log(`prerender: ${route.path.padEnd(28)} ${(html.length / 1024).toFixed(1)} kB  ${meta.title}`);
 }
+
+await writeFile(`${dist}/llms.txt`, llmsTxt());
+console.log('prerender: /llms.txt');
 
 await rm(ssrDir, { recursive: true, force: true });
