@@ -1,0 +1,114 @@
+<!doctype html>
+<!--
+  Source of public/og-image.png (1200x630 link preview).
+  Regenerate from the project root:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+      --window-size=1200,630 --screenshot=public/og-image.png scripts/og-image.html
+-->
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Geist';
+        src: url('../node_modules/@fontsource-variable/geist/files/geist-cyrillic-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: 'Geist';
+        src: url('../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: 'Geist Mono';
+        src: url('../node_modules/@fontsource/geist-mono/files/geist-mono-cyrillic-400-normal.woff2') format('woff2');
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: 'Geist Mono';
+        src: url('../node_modules/@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2') format('woff2');
+      }
+      * { margin: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        position: relative;
+        background: #020308;
+        color: #f2f3ff;
+        font-family: 'Geist', sans-serif;
+      }
+      .grid {
+        position: absolute; inset: 0 56px;
+        display: grid; grid-template-columns: repeat(6, 1fr);
+      }
+      .grid span { border-left: 1px solid #12152a; }
+      .grid span:last-child { border-right: 1px solid #12152a; }
+      .arc {
+        position: absolute; border-radius: 50%;
+        border: 1.5px solid rgba(91, 92, 255, 0.55);
+        box-shadow: 0 0 80px rgba(73, 81, 252, 0.35), inset 0 0 80px rgba(73, 81, 252, 0.2);
+      }
+      .arc--a { width: 900px; height: 900px; left: -620px; top: -560px; }
+      .arc--b { width: 760px; height: 760px; right: -520px; bottom: -560px; }
+      .glow {
+        position: absolute; width: 620px; height: 620px; right: -120px; top: -120px;
+        background: radial-gradient(circle, rgba(73, 81, 252, 0.28), transparent 65%);
+      }
+      .content {
+        position: absolute; inset: 56px 56px 52px;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .brand { display: flex; align-items: center; gap: 18px; }
+      .brand svg { width: 64px; height: auto; }
+      .brand b { font-size: 30px; font-weight: 600; letter-spacing: 0.02em; }
+      h1 {
+        font-size: 92px; line-height: 0.95; font-weight: 600; letter-spacing: -0.045em;
+        text-transform: uppercase; max-width: 1000px;
+      }
+      h1 i {
+        display: inline-block; width: 12px; height: 76px; margin-left: 14px;
+        background: #5b5cff; vertical-align: -4px;
+      }
+      .mono {
+        font-family: 'Geist Mono', monospace; font-size: 20px; letter-spacing: 0.08em;
+        text-transform: uppercase; color: #8d92a8;
+      }
+      .foot { display: flex; justify-content: space-between; align-items: center; }
+      .foot .url { color: #f2f3ff; }
+      .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #5b5cff; margin-right: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="glow"></div>
+    <div class="arc arc--a"></div>
+    <div class="arc arc--b"></div>
+    <div class="content">
+      <div class="brand">
+        <svg viewBox="40 34 556 438" aria-hidden="true">
+          <defs>
+            <linearGradient id="a" x1="0.05" y1="0.95" x2="0.95" y2="0.1">
+              <stop offset="0" stop-color="#1c2050" /><stop offset="0.32" stop-color="#4f55fc" />
+              <stop offset="0.62" stop-color="#dfe1ff" /><stop offset="1" stop-color="#ffffff" />
+            </linearGradient>
+            <linearGradient id="b" x1="0" y1="1" x2="1" y2="0.15">
+              <stop offset="0" stop-color="#aeb7c8" /><stop offset="0.5" stop-color="#f1f2ff" />
+              <stop offset="0.82" stop-color="#8e90ff" /><stop offset="1" stop-color="#4951fc" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#a)" d="M250 38 H590 L515 130 Q507 140 492 140 H252 Q238 140 228 152 L45 355 V250 Q45 165 110 98 Q168 38 250 38 Z" />
+          <path fill="url(#b)" d="M222 215 H465 L398 290 Q390 300 375 300 H290 Q262 300 245 320 L100 462 Q93 468 84 468 H45 V410 Z" />
+        </svg>
+        <b>FluxenWeb</b>
+      </div>
+      <div>
+        <p class="mono" style="margin-bottom: 26px">Сайты · Интернет-магазины · Telegram-боты · CRM</p>
+        <h1>Разработка сайтов на&nbsp;заказ<i></i></h1>
+      </div>
+      <div class="foot mono">
+        <span><span class="dot"></span>Независимая цифровая студия</span>
+        <span class="url">fluxenweb.org</span>
+      </div>
+    </div>
+  </body>
+</html>

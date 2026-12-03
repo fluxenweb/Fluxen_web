@@ -1,8 +1,8 @@
 const en = {
   meta: {
-    title: 'FluxenWeb — We build what’s next.',
+    title: 'Custom Website Development | FluxenWeb',
     description:
-      'FluxenWeb is an independent digital studio designing and building premium websites, web applications and interactive experiences.',
+      'FluxenWeb designs and builds custom websites, online stores, Telegram bots, mobile apps and CRM systems, from first idea to launch. Tell us about your project.',
   },
   skip: 'Skip to content',
   availability: 'Booking projects for Q1 2027',

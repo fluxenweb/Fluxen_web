@@ -2,8 +2,12 @@ import { LOCALES } from './LocaleContext';
 
 export const STORAGE_KEY = 'fluxen-locale';
 
-/** The prerendered HTML (scripts/prerender.mjs) is in this language. */
-export const DEFAULT_LOCALE = 'en';
+/**
+ * The prerendered HTML (scripts/prerender.mjs) is in this language, so it is what
+ * search engines read. Keep <html lang> and the meta tags in index.html in step.
+ * Visitors still get the language of their browser.
+ */
+export const DEFAULT_LOCALE = 'ru';
 
 /** URL (?lang=ru) wins, then the visitor's saved choice, then the browser language. */
 export function initialLocale() {

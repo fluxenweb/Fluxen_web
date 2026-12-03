@@ -1,0 +1,5 @@
+# Everything on the site is public. Search engines and AI crawlers are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.fluxenweb.org/sitemap.xml

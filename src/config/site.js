@@ -3,6 +3,8 @@
  */
 export const site = {
   name: 'FluxenWeb',
+  // Canonical origin (with www): used for the sitemap and robots.txt.
+  url: 'https://www.fluxenweb.org',
   email: 'fluxenweb@gmail.com',
   telegram: 'https://t.me/fluxen_web',
   socials: [
