@@ -6,6 +6,8 @@ import { useLocale } from '../i18n/LocaleContext';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useLockBody } from '../hooks/useLockBody';
 import { scrollToId } from '../utils/scroll';
+import { useRoute } from '../RouteContext';
+import { sectionHref } from '../routes';
 import styles from './MobileMenu.module.css';
 
 export default function MobileMenu({ open, onClose, active }) {
@@ -15,7 +17,15 @@ export default function MobileMenu({ open, onClose, active }) {
   useFocusTrap(panel, open, onClose);
   useLockBody(open);
 
+  const route = useRoute();
+  const isHome = route.page === 'home';
+
   const go = (event, id) => {
+    // The section lives on another page: let the link navigate there.
+    if (id !== 'top' && !sectionHref(route, id).startsWith('#')) {
+      onClose();
+      return;
+    }
     event.preventDefault();
     onClose();
     // Wait for the scroll lock to release before scrolling.
@@ -37,7 +47,7 @@ export default function MobileMenu({ open, onClose, active }) {
       }}
     >
       <div className={`${styles.top} shell`}>
-        <a href="#top" className={styles.brand} onClick={(e) => go(e, 'top')}>
+        <a href={isHome ? '#top' : '/'} className={styles.brand} onClick={isHome ? (e) => go(e, 'top') : undefined}>
           <Wordmark />
         </a>
         <button ref={closeBtn} type="button" className={`${styles.close} mono`} onClick={onClose}>
@@ -51,7 +61,7 @@ export default function MobileMenu({ open, onClose, active }) {
           {navLinks.map((id, i) => (
             <li key={id} className={styles.item} style={{ '--i': i }}>
               <a
-                href={`#${id}`}
+                href={sectionHref(route, id)}
                 className={styles.link}
                 aria-current={active === id ? 'location' : undefined}
                 onClick={(e) => go(e, id)}

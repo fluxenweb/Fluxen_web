@@ -1,3 +1,5 @@
+import pages from './pages.en';
+
 const en = {
   meta: {
     title: 'Custom Website Development | FluxenWeb',
@@ -7,7 +9,7 @@ const en = {
   skip: 'Skip to content',
   availability: 'Booking projects for Q1 2027',
   nav: {
-    links: { pricing: 'Pricing', services: 'Services', studio: 'Studio', contact: 'Contact' },
+    links: { pricing: 'Pricing', services: 'Services', studio: 'Studio', contact: 'Contact', faq: 'FAQ' },
     cta: 'Let’s talk',
     menu: 'Menu',
     close: 'Close',
@@ -247,6 +249,7 @@ const en = {
     status: 'Studio online · your time',
     made: 'Designed & built in-house',
   },
+  pages,
 };
 
 export default en;

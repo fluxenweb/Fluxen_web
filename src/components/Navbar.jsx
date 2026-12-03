@@ -7,6 +7,8 @@ import { useLocale } from '../i18n/LocaleContext';
 import { navLinks } from '../config/site';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useScrolled } from '../hooks/useScrolled';
+import { useRoute } from '../RouteContext';
+import { sectionHref } from '../routes';
 import styles from './Navbar.module.css';
 
 const ids = navLinks;
@@ -28,6 +30,8 @@ export function Roll({ children }) {
 
 export default function Navbar() {
   const { t, locale } = useLocale();
+  const route = useRoute();
+  const isHome = route.page === 'home';
   const scrolled = useScrolled(24);
   const active = useActiveSection(ids);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -57,7 +61,7 @@ export default function Navbar() {
     <>
       <header className={styles.nav} data-scrolled={scrolled || undefined}>
         <div className={`${styles.inner} shell`}>
-          <a href="#top" className={styles.brand} aria-label={t.nav.home}>
+          <a href={isHome ? '#top' : '/'} className={styles.brand} aria-label={isHome ? t.nav.home : t.pages.common.home}>
             <Wordmark />
           </a>
 
@@ -66,7 +70,7 @@ export default function Navbar() {
               {navLinks.map((id, i) => (
                 <li key={id}>
                   <a
-                    href={`#${id}`}
+                    href={sectionHref(route, id)}
                     data-id={id}
                     className={styles.link}
                     aria-current={active === id ? 'location' : undefined}
@@ -91,7 +95,7 @@ export default function Navbar() {
 
           <LanguageSwitch className={styles.lang} />
 
-          <a href="#contact" className={`${styles.cta} mono`}>
+          <a href={sectionHref(route, 'contact')} className={`${styles.cta} mono`}>
             <Roll>{t.nav.cta}</Roll>
             <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" className={styles.ctaIcon} />
           </a>

@@ -1,3 +1,5 @@
+import pages from './pages.ru';
+
 function plural(n, one, few, many) {
   const mod10 = n % 10;
   const mod100 = n % 100;
@@ -15,7 +17,7 @@ const ru = {
   skip: 'Перейти к содержанию',
   availability: 'Принимаем проекты на I кв. 2027',
   nav: {
-    links: { pricing: 'Цены', services: 'Услуги', studio: 'Студия', contact: 'Контакты' },
+    links: { pricing: 'Цены', services: 'Услуги', studio: 'Студия', contact: 'Контакты', faq: 'Вопросы' },
     cta: 'Обсудить проект',
     menu: 'Меню',
     close: 'Закрыть',
@@ -254,6 +256,7 @@ const ru = {
     status: 'Студия онлайн · ваше время',
     made: 'Дизайн и разработка — в студии',
   },
+  pages,
 };
 
 export default ru;

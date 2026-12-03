@@ -1,0 +1,285 @@
+/**
+ * Copy for the inner pages (/services, /pricing, /faq, /about, /contact).
+ * Mirrors pages.ru.js. Facts come only from what the site already states;
+ * anything still to supply is marked [TO FILL: …], claims to check — [TO CONFIRM: …].
+ */
+const pages = {
+  common: {
+    home: 'Home',
+    breadcrumbs: 'Breadcrumbs',
+    services: 'Services',
+    from: 'from',
+    currency: 'UZS',
+    price: 'Price',
+    timeline: 'Timeline',
+    format: 'Format',
+    formatValue: 'Remote, worldwide',
+    discuss: 'Discuss a project',
+    telegram: 'Message us on Telegram',
+    more: 'Learn more',
+    related: 'See also',
+  },
+
+  services: {
+    meta: {
+      title: 'Services: Websites, Stores, Bots & CRM | FluxenWeb',
+      description:
+        'Custom corporate websites, online stores, Telegram bots, mobile apps and CRM systems. Prices from 1,299,000 UZS. Pick a service and tell us about your project.',
+    },
+    kicker: 'Services',
+    title: ['Website and', 'digital product', 'development'],
+    lede: 'We take on the whole project: idea, design, development, launch and support after release. Pick what your business needs — or start with a conversation.',
+    listTitle: 'What we build',
+  },
+
+  service: {
+    forWhom: 'Who it’s for',
+    includes: 'What’s included',
+    links: {
+      pricing: 'All prices and what drives them',
+      faq: 'Frequently asked questions',
+      services: 'Other services',
+    },
+    items: {
+      bot: {
+        meta: {
+          title: 'Custom Telegram Bot Development | FluxenWeb',
+          description:
+            'Telegram bots for orders, bookings, payments and customer support, designed, built and launched around your business. From 1,299,000 UZS. Let’s talk.',
+        },
+        name: 'Telegram bot',
+        title: ['Custom', 'Telegram bot', 'development'],
+        lede: 'Orders, bookings, payments and support right inside Telegram — working for you 24/7.',
+        forWhom: [
+          'Cafés, shops and services that take orders in Telegram',
+          'Salons, clinics and studios with online booking',
+          'Companies that want fast customer support without extra staff',
+        ],
+        includes: [
+          'Conversation flows and menu structure',
+          'Orders and online booking',
+          'In-bot payments [TO CONFIRM: which payment providers]',
+          'Notifications for your team',
+          'Launch and support after release',
+        ],
+        timeline: '[TO FILL: timeline]',
+      },
+      corporate: {
+        meta: {
+          title: 'Corporate Website Development | FluxenWeb',
+          description:
+            'A corporate website from structure and design to development and launch: fast, polished and built to earn trust. From 4,990,000 UZS. Tell us about your project.',
+        },
+        name: 'Corporate website',
+        title: ['Corporate', 'website', 'development'],
+        lede: 'A fast, polished site that builds trust and brings in new clients.',
+        forWhom: [
+          'Companies that need a real website, not just a social media page',
+          'Businesses whose old site is outdated, slow or not bringing in clients',
+          'Teams entering a new market that want to look serious',
+        ],
+        includes: [
+          'Sitemap and content plan',
+          'Custom design and visual concept',
+          'Responsive layout for phones, tablets and desktops',
+          'CMS integration so you can update the site yourself',
+          'Performance optimisation and accessibility checks',
+          'Launch and support after release',
+        ],
+        timeline: '[TO FILL: timeline]',
+      },
+      ecommerce: {
+        meta: {
+          title: 'Online Store Development | FluxenWeb',
+          description:
+            'An online store with a clear catalogue, secure payments and simple order management. Design, development and launch. From 7,990,000 UZS. Let’s talk.',
+        },
+        name: 'Online store',
+        title: ['Online', 'store', 'development'],
+        lede: 'A clear catalogue, secure payments and simple order management.',
+        forWhom: [
+          'Shops that want to sell online, not only through social media',
+          'Brands that want their own store instead of a marketplace',
+          'Businesses that have outgrown an off-the-shelf store template',
+        ],
+        includes: [
+          'Store and product page design',
+          'Catalogue, cart and checkout',
+          'Online payments [TO CONFIRM: which payment providers]',
+          'Product and order management',
+          'Checkout optimisation',
+          'Launch and support after release',
+        ],
+        timeline: '[TO FILL: timeline]',
+      },
+      mobile: {
+        meta: {
+          title: 'Mobile App Development for iOS & Android | FluxenWeb',
+          description:
+            'Mobile apps for iOS and Android with well-thought-out features and UX, from first idea and design to store release. From 12,999,000 UZS. Tell us about your app.',
+        },
+        name: 'Mobile app',
+        title: ['Mobile app', 'development'],
+        lede: 'Native iOS and Android apps with well-thought-out features and UX. [TO CONFIRM: native or cross-platform]',
+        forWhom: [
+          'Services customers use every day',
+          'Businesses that want to live on the customer’s phone, not only in a browser',
+          'Startups launching a new product',
+        ],
+        includes: [
+          'Prototypes and user flows',
+          'Interface design for iOS and Android',
+          'App development',
+          'Integration with your website, CRM or server',
+          'Publishing to the App Store and Google Play [TO CONFIRM]',
+          'Support after release',
+        ],
+        timeline: '[TO FILL: timeline]',
+      },
+      crm: {
+        meta: {
+          title: 'Custom CRM Development & Automation | FluxenWeb',
+          description:
+            'CRM systems, admin panels and sales automation built around how your business works. Designed, developed and rolled out. From 20,000,000 UZS. Let’s talk.',
+        },
+        name: 'CRM & automation',
+        title: ['Custom CRM', 'and business', 'automation'],
+        lede: 'Sales, workflows and client communication automated around how your business works.',
+        forWhom: [
+          'Companies tracking clients and orders in spreadsheets and messengers',
+          'Teams that off-the-shelf CRMs don’t fit',
+          'Businesses that want sales and workflows on one screen',
+        ],
+        includes: [
+          'Process review and system design',
+          'CRM and admin panel interfaces',
+          'Dashboards and data visualisation',
+          'Automation of routine tasks',
+          'Integrations with your website, Telegram and other services [TO CONFIRM: which]',
+          'Rollout and support after release',
+        ],
+        timeline: '[TO FILL: timeline]',
+      },
+    },
+  },
+
+  pricing: {
+    meta: {
+      title: 'How Much Does a Website Cost? Pricing | FluxenWeb',
+      description:
+        'Prices for websites, online stores, Telegram bots, mobile apps and CRM, from 1,299,000 UZS. What drives the cost and how we estimate it within one business day.',
+    },
+    kicker: 'Pricing',
+    title: ['How much does', 'a website', 'cost?'],
+    lede: 'Here are starting prices for all our services. We work out the exact cost from your brief within one day — no commitment.',
+    factorsTitle: 'What drives the price',
+    factors: [
+      ['Scope', 'How many pages, screens and user flows need to be designed and built.'],
+      ['Features', 'A simple catalogue or accounts, payments, calculations and user roles.'],
+      ['Integrations', 'Connecting payments, CRM, messengers and other services.'],
+      ['Design', 'How rich the motion, interactivity and visual system are.'],
+      ['Content', 'Whether texts and photos are ready or need to be prepared.'],
+    ],
+    howTitle: 'How we estimate',
+    how: [
+      ['01', 'You send a brief through the form or message us on Telegram.'],
+      ['02', 'Within one business day we assess the scope and give you a price.'],
+      ['03', 'We agree scope, timeline and payment: [TO FILL: contract, prepayment, staged payments].'],
+    ],
+  },
+
+  faq: {
+    meta: {
+      title: 'Website Development FAQ | FluxenWeb',
+      description:
+        'Where to order a website, what development costs, how long it takes and what you need to start. Short answers from FluxenWeb to the questions clients ask most.',
+    },
+    kicker: 'Questions & answers',
+    title: ['Frequently asked', 'questions'],
+    lede: 'Short answers to what we get asked most. Can’t find yours? Just write to us.',
+    items: [
+      {
+        q: 'Where can I order a website?',
+        a: 'At FluxenWeb, an independent studio building websites, online stores, Telegram bots, mobile apps and CRM systems. We take on the whole project, from idea and design to launch and support. Message us on Telegram or by email — we reply within one business day.',
+        link: { href: '/services', label: 'All services' },
+      },
+      {
+        q: 'How much does website development cost?',
+        a: 'A corporate website starts at 4,990,000 UZS, an online store at 7,990,000 UZS and a Telegram bot at 1,299,000 UZS. The final price depends on scope and complexity. We’ll give you an exact figure from your brief within one day.',
+        link: { href: '/pricing', label: 'Prices and what drives them' },
+      },
+      {
+        q: 'How long does it take to build a website?',
+        a: 'It depends on scope: [TO FILL: e.g. “a corporate website takes from N weeks”]. We give you an exact timeline after the brief and agree it before work starts.',
+      },
+      {
+        q: 'How do I choose a web design studio?',
+        a: 'Look at the studio’s work and ask who exactly will build your project, how the process works and what happens after launch. With us you talk directly to the people who design and build your project — no middlemen.',
+      },
+      {
+        q: 'What do you need from me to get started?',
+        a: 'A short brief: what the project is, who it’s for, your deadline and budget. You can fill it in on the site or just message us on Telegram. Next comes [TO FILL: contract, prepayment].',
+        link: { href: '/contact', label: 'Fill in a brief' },
+      },
+      {
+        q: 'Do you offer support after launch?',
+        a: 'Yes, support after release is part of how we work: a project should keep working after launch. [TO FILL: support terms — duration, price].',
+      },
+      {
+        q: 'Can I order only design or only development?',
+        a: 'Yes. You can pick a single discipline, such as design or development, or the whole cycle. Every project is shaped around what it actually needs.',
+        link: { href: '/services', label: 'Services' },
+      },
+      {
+        q: 'How does a project work?',
+        a: 'In four stages: discover, define, develop and refine. It’s one continuous conversation with no hand-offs between vendors, and you see a working prototype early on.',
+        link: { href: '/about', label: 'About the studio' },
+      },
+      {
+        q: 'Do you work with clients from other countries?',
+        a: 'Yes. We work remotely with startups and companies worldwide.',
+      },
+      {
+        q: 'Do you build Telegram bots and mobile apps?',
+        a: 'Yes. Telegram bots start at 1,299,000 UZS and iOS and Android apps at 12,999,000 UZS. We also build CRM systems and business automation, from 20,000,000 UZS.',
+        link: { href: '/services/telegram-bot', label: 'Telegram bots' },
+      },
+    ],
+  },
+
+  about: {
+    meta: {
+      title: 'About FluxenWeb — Website Design & Development Studio',
+      description:
+        'FluxenWeb is an independent studio where strategy, design and development of websites and web products stay in one team. You talk to the people who build.',
+    },
+    kicker: 'About',
+    title: ['About', 'FluxenWeb'],
+    lede: 'FluxenWeb is a design-driven digital studio. We make websites and web products for companies that see their digital presence as part of the product, not an afterthought.',
+    factsTitle: 'At a glance',
+    facts: [
+      ['Format', 'Remote, with startups and companies worldwide'],
+      ['City', '[TO FILL: city]'],
+      ['Founded', '[TO FILL]'],
+      ['Team', '[TO FILL: team size]'],
+    ],
+  },
+
+  contact: {
+    meta: {
+      title: 'Contact FluxenWeb — Order a Website',
+      description:
+        'Message FluxenWeb on Telegram or email fluxenweb@gmail.com to order a website, bot or app. We reply within a business day and estimate the cost in one day.',
+    },
+    kicker: 'Contact',
+    title: ['Contact'],
+    lede: 'Tell us about your project — we reply within one business day and estimate the cost within one day. No commitment.',
+    channelsTitle: 'How to reach us',
+    email: 'Email',
+    telegram: 'Telegram',
+    socials: 'Social',
+    response: 'We reply within one business day',
+  },
+};
+
+export default pages;

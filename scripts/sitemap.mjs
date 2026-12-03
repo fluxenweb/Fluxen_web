@@ -2,9 +2,9 @@
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { site } from '../src/config/site.js';
+import { routes } from '../src/routes.js';
 
-// The site is a single page; add new routes here when they appear.
-const pages = ['/'];
+const pages = routes.map((route) => route.path);
 
 const lastmod = new Date().toISOString().slice(0, 10);
 const urls = pages

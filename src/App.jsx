@@ -9,12 +9,47 @@ import Process from './components/Process';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ServicesPage from './pages/ServicesPage';
+import ServicePage from './pages/ServicePage';
+import PricingPage from './pages/PricingPage';
+import FaqPage from './pages/FaqPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
 import { useLocale } from './i18n/LocaleContext';
+import { useRoute } from './RouteContext';
+
+const pages = {
+  services: ServicesPage,
+  service: ServicePage,
+  pricing: PricingPage,
+  faq: FaqPage,
+  about: AboutPage,
+  contact: ContactPage,
+};
+
+function Home({ ready }) {
+  return (
+    <>
+      <Hero ready={ready} />
+      <Pricing />
+      <Services />
+      <div id="studio">
+        <Manifesto />
+        <Process />
+        <About />
+      </div>
+      <Contact />
+    </>
+  );
+}
 
 export default function App() {
   const { t } = useLocale();
+  const route = useRoute();
+  const isHome = route.page === 'home';
   const [ready, setReady] = useState(false);
   const onLoaded = useCallback(() => setReady(true), []);
+  const Page = pages[route.page];
 
   // Hidden detail: press G to toggle the 12-column layout grid.
   useEffect(() => {
@@ -28,7 +63,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -38,22 +73,15 @@ export default function App() {
         <div className="atmosphere__grid">
           {Array.from({ length: 12 }, (_, i) => (
             <span key={i} />
-          ))} 
+          ))}
         </div>
         <div className="atmosphere__grain" />
       </div>
-      <Loader onDone={onLoaded} />
+      {/* The intro loader plays on the home page only; inner pages open straight away. */}
+      {isHome && <Loader onDone={onLoaded} />}
       <Navbar />
       <main id="main" tabIndex={-1}>
-        <Hero ready={ready} />
-        <Pricing />
-        <Services />
-        <div id="studio">
-          <Manifesto />
-          <Process />
-          <About />
-        </div>
-        <Contact />
+        {isHome ? <Home ready={ready} /> : <Page />}
       </main>
       <Footer />
     </>

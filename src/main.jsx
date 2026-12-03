@@ -11,17 +11,22 @@ import App from './App';
 import LocaleProvider from './i18n/LocaleProvider';
 import { DEFAULT_LOCALE, initialLocale } from './i18n/initialLocale';
 import { prefersReducedMotion } from './hooks/useReducedMotion';
+import { RouteContext } from './RouteContext';
+import { getRoute } from './routes';
 
 const container = document.getElementById('root');
+const route = getRoute(window.location.pathname);
 const app = (
   <StrictMode>
-    <LocaleProvider>
-      <App />
-    </LocaleProvider>
+    <RouteContext.Provider value={route}>
+      <LocaleProvider route={route}>
+        <App />
+      </LocaleProvider>
+    </RouteContext.Provider>
   </StrictMode>
 );
 
-// The build prerenders the page in English with full motion (scripts/prerender.mjs).
+// The build prerenders each page in DEFAULT_LOCALE with full motion (scripts/prerender.mjs).
 // Hydrate that HTML when the visitor gets the same page; otherwise (another
 // language, reduced motion, or the dev server) render from scratch as before.
 const canHydrate =

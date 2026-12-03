@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
-import { navLinks, site } from '../config/site';
+import { footerLinks, site } from '../config/site';
 import { useInView } from '../hooks/useInView';
 import { scrollToId } from '../utils/scroll';
 import { LogoMark, LogoType } from './Logo';
@@ -43,9 +43,9 @@ export default function Footer() {
         <nav className={styles.col} aria-label={f.index}>
           <h2 className={`${styles.colTitle} mono`}>{f.index}</h2>
           <ul>
-            {navLinks.map((id) => (
+            {footerLinks.map(({ id, href }) => (
               <li key={id}>
-                <a href={`#${id}`} className={styles.link}>
+                <a href={href} className={styles.link}>
                   {t.nav.links[id]}
                 </a>
               </li>
