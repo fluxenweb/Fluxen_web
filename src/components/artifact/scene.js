@@ -313,8 +313,12 @@ export function createArtifact(container, { reducedMotion = false, onFrame } = {
 
   const pointerDir = new Vector3();
   let lastTime = 0;
+  // Nothing is drawn until the shaders are compiled (see `ready` below), so the
+  // first draw never stalls the main thread on a synchronous compile.
+  let compiled = false;
 
   function render(t) {
+    if (!compiled) return;
     const time = t / 1000;
     const dt = Math.min(0.05, time - lastTime || 0.016);
     lastTime = time;
@@ -358,7 +362,7 @@ export function createArtifact(container, { reducedMotion = false, onFrame } = {
   function start() {
     if (running || reducedMotion) return;
     running = true;
-    raf = requestAnimationFrame(loop);
+    if (compiled) raf = requestAnimationFrame(loop);
   }
 
   function stop() {
@@ -369,9 +373,22 @@ export function createArtifact(container, { reducedMotion = false, onFrame } = {
   const ro = new ResizeObserver(resize);
   ro.observe(container);
   resize();
-  render(0);
+
+  // Compile in the background where the browser supports it
+  // (KHR_parallel_shader_compile); elsewhere the first draw compiles, as before.
+  let disposed = false;
+  const parallel = renderer.extensions.has('KHR_parallel_shader_compile');
+  const ready = (parallel ? renderer.compileAsync(scene, camera) : Promise.resolve())
+    .catch(() => {})
+    .then(() => {
+      if (disposed) return;
+      compiled = true;
+      render(0);
+      if (running) raf = requestAnimationFrame(loop);
+    });
 
   return {
+    ready,
     start,
     stop,
     setPointer(x, y) {
@@ -387,6 +404,7 @@ export function createArtifact(container, { reducedMotion = false, onFrame } = {
       if (reducedMotion) render(0);
     },
     dispose() {
+      disposed = true;
       stop();
       ro.disconnect();
       scene.traverse((obj) => {

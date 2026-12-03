@@ -3,6 +3,15 @@ import { subscribe } from '../hooks/scrollLoop';
 import { prefersReducedMotion } from '../hooks/useReducedMotion';
 import styles from './HeroArtifact.module.css';
 
+// Visitors who asked the browser to save data keep the SVG stand-in and skip
+// downloading Three.js.
+const saveData = () => Boolean(navigator.connection?.saveData);
+
+// Run once the browser is idle, so hydration and the intro loader go first.
+const whenIdle = (fn) =>
+  window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 1500 }) : window.setTimeout(fn, 200);
+const cancelIdle = (id) => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : window.clearTimeout(id));
+
 function supportsWebGL() {
   try {
     const canvas = document.createElement('canvas');
@@ -26,7 +35,7 @@ export default function HeroArtifact({ onFrame }) {
   });
 
   useEffect(() => {
-    if (!supportsWebGL()) {
+    if (saveData() || !supportsWebGL()) {
       setStatus('fallback');
       return undefined;
     }
@@ -34,49 +43,53 @@ export default function HeroArtifact({ onFrame }) {
     let cancelled = false;
     const cleanups = [];
 
-    import('./artifact/scene.js')
-      .then(({ createArtifact }) => {
-        if (cancelled || !mount.current) return;
-        const container = mount.current;
-        artifact = createArtifact(container, {
-          reducedMotion: prefersReducedMotion(),
-          onFrame: (data) => frameCb.current && frameCb.current(data),
-        });
-        setStatus('ready');
+    const idle = whenIdle(() =>
+      import('./artifact/scene.js')
+        .then(({ createArtifact }) => {
+          if (cancelled || !mount.current) return;
+          const container = mount.current;
+          artifact = createArtifact(container, {
+            reducedMotion: prefersReducedMotion(),
+            onFrame: (data) => frameCb.current && frameCb.current(data),
+          });
+          // Fade the canvas in once its first frame is drawn.
+          artifact.ready.then(() => !cancelled && setStatus('ready'));
 
-        const onPointer = (event) => {
-          const x = (event.clientX / window.innerWidth) * 2 - 1;
-          const y = -((event.clientY / window.innerHeight) * 2 - 1);
-          artifact.setPointer(x, y);
-        };
-        window.addEventListener('pointermove', onPointer, { passive: true });
-        cleanups.push(() => window.removeEventListener('pointermove', onPointer));
+          const onPointer = (event) => {
+            const x = (event.clientX / window.innerWidth) * 2 - 1;
+            const y = -((event.clientY / window.innerHeight) * 2 - 1);
+            artifact.setPointer(x, y);
+          };
+          window.addEventListener('pointermove', onPointer, { passive: true });
+          cleanups.push(() => window.removeEventListener('pointermove', onPointer));
 
-        cleanups.push(
-          subscribe(() => {
-            const p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
-            artifact.setScroll(p);
-          }),
-        );
+          cleanups.push(
+            subscribe(() => {
+              const p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+              artifact.setScroll(p);
+            }),
+          );
 
-        // Only animate while visible and the tab is active.
-        let visible = true;
-        const sync = () => (visible && !document.hidden ? artifact.start() : artifact.stop());
-        const io = new IntersectionObserver(([entry]) => {
-          visible = entry.isIntersecting;
-          sync();
-        });
-        io.observe(container);
-        document.addEventListener('visibilitychange', sync);
-        cleanups.push(() => {
-          io.disconnect();
-          document.removeEventListener('visibilitychange', sync);
-        });
-      })
-      .catch(() => !cancelled && setStatus('fallback'));
+          // Only animate while visible and the tab is active.
+          let visible = true;
+          const sync = () => (visible && !document.hidden ? artifact.start() : artifact.stop());
+          const io = new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            sync();
+          });
+          io.observe(container);
+          document.addEventListener('visibilitychange', sync);
+          cleanups.push(() => {
+            io.disconnect();
+            document.removeEventListener('visibilitychange', sync);
+          });
+        })
+        .catch(() => !cancelled && setStatus('fallback')),
+    );
 
     return () => {
       cancelled = true;
+      cancelIdle(idle);
       cleanups.forEach((fn) => fn());
       if (artifact) artifact.dispose();
     };

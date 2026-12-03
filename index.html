@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- The intro loader plays once per visit: later loads of the home page hide it before first paint (src/components/Loader.jsx). -->
+    <script>try{if(sessionStorage.getItem('fw-intro'))document.documentElement.dataset.intro='seen'}catch(e){}</script>
     <meta name="theme-color" content="#020308" />
     <!-- Template for every page: scripts/prerender.mjs sets lang, title, description, canonical,
          hreflang and social tags per page and language (src/routes.js, src/i18n). -->

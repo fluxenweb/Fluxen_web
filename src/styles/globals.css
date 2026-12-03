@@ -129,6 +129,11 @@ canvas {
   border: 0;
 }
 
+/* Intro already played this visit (inline script in index.html). */
+html[data-intro='seen'] [data-intro-loader] {
+  display: none;
+}
+
 .skip-link {
   position: fixed;
   top: 12px;

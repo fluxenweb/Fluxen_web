@@ -14,6 +14,21 @@ export default function Loader({ onDone }) {
   const count = useRef(null);
   const bar = useRef(null);
 
+  // Once per visit: if the intro already played, skip it. The first render
+  // still matches the prerendered HTML; CSS keeps the loader hidden until then.
+  useEffect(() => {
+    if (document.documentElement.dataset.intro === 'seen') setPhase('done');
+  }, []);
+
+  useEffect(() => {
+    if (phase !== 'leaving') return;
+    try {
+      sessionStorage.setItem('fw-intro', '1');
+    } catch {
+      /* storage unavailable: the intro simply plays again */
+    }
+  }, [phase]);
+
   useEffect(() => {
     if (phase === 'done') {
       onDone();
@@ -55,7 +70,7 @@ export default function Loader({ onDone }) {
   if (phase === 'done') return null;
 
   return (
-    <div className={styles.loader} data-phase={phase} aria-hidden="true">
+    <div className={styles.loader} data-phase={phase} data-intro-loader="" aria-hidden="true">
       <div className={`${styles.top} mono`}>
         <Wordmark />
         <span>{t.loader.studio}</span>
