@@ -12,7 +12,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageHeader crumbs={[{ label: p.kicker }]} title={p.title} lede={p.lede} />
+      <PageHeader title={p.title} lede={p.lede} />
       <Block id="about-facts-title" title={p.factsTitle}>
         <Facts rows={p.facts} />
       </Block>

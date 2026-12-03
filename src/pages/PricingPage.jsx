@@ -10,7 +10,7 @@ export default function PricingPage() {
 
   return (
     <>
-      <PageHeader crumbs={[{ label: p.kicker }]} title={p.title} lede={p.lede} />
+      <PageHeader title={p.title} lede={p.lede} />
       <Pricing />
       <Block id="factors-title" title={p.factorsTitle}>
         <Facts rows={p.factors} />

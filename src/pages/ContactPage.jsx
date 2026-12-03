@@ -14,7 +14,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHeader crumbs={[{ label: p.kicker }]} title={p.title} lede={p.lede} />
+      <PageHeader title={p.title} lede={p.lede} />
       <Block id="channels-title" title={p.channelsTitle}>
         <Facts
           rows={[

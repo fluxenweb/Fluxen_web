@@ -47,3 +47,26 @@ export function getMeta(t, route) {
   if (route.page === 'service') return t.pages.service.items[route.offer].meta;
   return t.pages[route.page].meta;
 }
+
+/**
+ * Breadcrumb trail of an inner page: [{ href, label }], home first, current page last.
+ * Used by the visible breadcrumbs and the BreadcrumbList markup alike.
+ */
+export function getCrumbs(t, route) {
+  const c = t.pages.common;
+  const home = { href: '/', label: c.home };
+  switch (route.page) {
+    case 'home':
+      return [home];
+    case 'services':
+      return [home, { href: route.path, label: c.services }];
+    case 'service':
+      return [
+        home,
+        { href: '/services', label: c.services },
+        { href: route.path, label: t.pages.service.items[route.offer].name },
+      ];
+    default:
+      return [home, { href: route.path, label: t.pages[route.page].kicker }];
+  }
+}

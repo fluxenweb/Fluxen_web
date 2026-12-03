@@ -18,11 +18,7 @@ export default function ServicePage() {
 
   return (
     <>
-      <PageHeader
-        crumbs={[{ href: '/services', label: c.services }, { label: item.name }]}
-        title={item.title}
-        lede={item.lede}
-      >
+      <PageHeader title={item.title} lede={item.lede}>
         <Actions type={offer.type} />
       </PageHeader>
 

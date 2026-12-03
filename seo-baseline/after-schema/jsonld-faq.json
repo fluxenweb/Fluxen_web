@@ -1,0 +1,147 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.fluxenweb.org/#organization",
+      "name": "FluxenWeb",
+      "url": "https://www.fluxenweb.org/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.fluxenweb.org/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://www.fluxenweb.org/og-image.png",
+      "description": "Разработка сайтов, интернет-магазинов, Telegram-ботов и CRM на заказ в Узбекистане. От идеи и дизайна до запуска. Цены от 1 299 000 сум — обсудим ваш проект.",
+      "email": "fluxenweb@gmail.com",
+      "sameAs": [
+        "https://t.me/fluxen_web",
+        "https://www.instagram.com/fluxen_web/",
+        "https://github.com/fluxenweb"
+      ],
+      "areaServed": [
+        "Uzbekistan",
+        "Worldwide"
+      ],
+      "knowsLanguage": [
+        "ru",
+        "en"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "fluxenweb@gmail.com",
+        "url": "https://t.me/fluxen_web",
+        "availableLanguage": [
+          "ru",
+          "en"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.fluxenweb.org/#website",
+      "name": "FluxenWeb",
+      "url": "https://www.fluxenweb.org/",
+      "description": "Разработка сайтов, интернет-магазинов, Telegram-ботов и CRM на заказ в Узбекистане. От идеи и дизайна до запуска. Цены от 1 299 000 сум — обсудим ваш проект.",
+      "inLanguage": "ru",
+      "publisher": {
+        "@id": "https://www.fluxenweb.org/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.fluxenweb.org/faq#webpage",
+      "url": "https://www.fluxenweb.org/faq",
+      "name": "Частые вопросы о разработке сайтов | FluxenWeb",
+      "description": "Где заказать сайт, сколько стоит разработка, сколько времени занимает и что нужно для старта. Короткие ответы студии FluxenWeb на частые вопросы клиентов.",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://www.fluxenweb.org/#website"
+      },
+      "about": {
+        "@id": "https://www.fluxenweb.org/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.fluxenweb.org/faq#breadcrumbs"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Где заказать сайт?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В FluxenWeb — независимой студии, которая делает сайты, интернет-магазины, Telegram-ботов, мобильные приложения и CRM. Мы берём проект целиком: от идеи и дизайна до запуска и поддержки. Напишите нам в Telegram или на почту — ответим в течение рабочего дня."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько стоит разработка сайта?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Корпоративный сайт — от 4 990 000 сум, интернет-магазин — от 7 990 000 сум, Telegram-бот — от 1 299 000 сум. Итоговая стоимость зависит от объёма и сложности проекта. Точную цену назовём по вашему брифу за один день."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как выбрать студию для создания сайта?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Посмотрите на работы студии и спросите, кто именно будет делать ваш проект, как устроен процесс и что будет после запуска. У нас вы общаетесь напрямую с теми, кто проектирует и разрабатывает ваш проект, без посредников."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли заказать только дизайн или только разработку?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Можно взять одно направление — например, дизайн или разработку — или весь цикл. Каждый проект мы собираем под то, что ему действительно нужно."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как проходит работа над проектом?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В четыре этапа: исследование, концепция, разработка и доводка. Это один непрерывный диалог без передачи дел между подрядчиками, и живой прототип вы видите уже на ранних этапах."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Работаете ли вы с клиентами из других стран?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Мы работаем удалённо со стартапами и компаниями по всему миру."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Делаете ли вы Telegram-ботов и мобильные приложения?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Telegram-боты — от 1 299 000 сум, мобильные приложения для iOS и Android — от 12 999 000 сум. Также делаем CRM и автоматизацию бизнеса — от 20 000 000 сум."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.fluxenweb.org/faq#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://www.fluxenweb.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Вопросы и ответы",
+          "item": "https://www.fluxenweb.org/faq"
+        }
+      ]
+    }
+  ]
+}

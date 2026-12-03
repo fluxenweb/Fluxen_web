@@ -5,6 +5,7 @@ import LocaleProvider from './i18n/LocaleProvider';
 import { RouteContext } from './RouteContext';
 import { getMeta, getRoute, routes } from './routes';
 import { DEFAULT_LOCALE } from './i18n/initialLocale';
+import { buildSchema, schemaScript } from './seo/schema';
 import en from './i18n/en';
 import ru from './i18n/ru';
 
@@ -28,5 +29,10 @@ export function render(path) {
       </RouteContext.Provider>
     </StrictMode>,
   );
-  return { html, meta: getMeta(dictionaries[DEFAULT_LOCALE], route) };
+  const t = dictionaries[DEFAULT_LOCALE];
+  return {
+    html,
+    meta: getMeta(t, route),
+    schema: schemaScript(buildSchema(t, route, DEFAULT_LOCALE)),
+  };
 }

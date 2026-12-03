@@ -11,7 +11,7 @@ export default function FaqPage() {
 
   return (
     <>
-      <PageHeader crumbs={[{ label: p.kicker }]} title={p.title} lede={p.lede} />
+      <PageHeader title={p.title} lede={p.lede} />
       <section className="shell" aria-label={p.kicker}>
         <ol className={styles.faq}>
           {p.items.map((item, i) => (

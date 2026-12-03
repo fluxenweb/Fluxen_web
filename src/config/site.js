@@ -13,6 +13,13 @@ export const site = {
     { label: 'GitHub', href: 'https://github.com/fluxenweb' },
   ],
   // The availability line is translated: edit it in src/i18n/en.js and ru.js.
+
+  // Structured data (src/seo/schema.js). Only facts the site already states.
+  logo: '/logo.png', // 512x512, rendered from public/favicon.svg
+  languages: ['ru', 'en'],
+  // Local clients first (prices in UZS), remote work worldwide (stated in the contact section).
+  areaServed: ['Uzbekistan', 'Worldwide'],
+  // Not published yet, so not in the markup: street address, phone, founding year.
 };
 
 // Section ids; labels are translated in src/i18n.

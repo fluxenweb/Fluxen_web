@@ -3,6 +3,8 @@ import Reveal from '../components/Reveal';
 import { site } from '../config/site';
 import { BRIEF_EVENT } from '../data/pricing';
 import { useLocale } from '../i18n/LocaleContext';
+import { useRoute } from '../RouteContext';
+import { getCrumbs } from '../routes';
 import styles from './Page.module.css';
 import buttons from '../components/Pricing.module.css';
 
@@ -25,10 +27,10 @@ function TitleLines({ lines }) {
   ));
 }
 
-/** Breadcrumbs, the page's single H1 and its lede. `crumbs`: [{ href?, label }], last = current page. */
-export function PageHeader({ crumbs, title, lede, children }) {
+/** Breadcrumbs (from routes.getCrumbs), the page's single H1 and its lede. */
+export function PageHeader({ title, lede, children }) {
   const { t } = useLocale();
-  const all = [{ href: '/', label: t.pages.common.home }, ...crumbs];
+  const all = getCrumbs(t, useRoute());
 
   return (
     <Reveal as="header" className={`${styles.header} shell`}>

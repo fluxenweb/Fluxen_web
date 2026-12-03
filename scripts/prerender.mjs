@@ -1,6 +1,7 @@
 // Runs after `vite build` and `vite build --ssr`: renders every page (src/routes.js)
 // to HTML, puts it inside <div id="root"> of the built index.html, sets that page's
-// title, description, canonical and social tags, and writes dist/<path>/index.html.
+// title, description, canonical, social tags and JSON-LD (src/seo/schema.js),
+// and writes dist/<path>/index.html.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { site } from '../src/config/site.js';
@@ -41,9 +42,11 @@ function withMeta(html, { title, description }, url) {
 }
 
 for (const route of routes) {
-  const { html, meta } = render(route.path);
+  const { html, meta, schema } = render(route.path);
   const url = route.path === '/' ? `${site.url}/` : `${site.url}${route.path}`;
-  const page = withMeta(template, meta, url).replace(marker, `<div id="root">${html}</div>`);
+  const page = withMeta(template, meta, url)
+    .replace('</head>', `  ${schema}\n  </head>`)
+    .replace(marker, `<div id="root">${html}</div>`);
   const dir = route.path === '/' ? dist : `${dist}${route.path}`;
   await mkdir(dir, { recursive: true });
   await writeFile(`${dir}/index.html`, page);

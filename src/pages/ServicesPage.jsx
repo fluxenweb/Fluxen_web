@@ -47,11 +47,10 @@ function OfferRow({ offer, index }) {
 export default function ServicesPage() {
   const { t } = useLocale();
   const p = t.pages.services;
-  const c = t.pages.common;
 
   return (
     <>
-      <PageHeader crumbs={[{ label: c.services }]} title={p.title} lede={p.lede}>
+      <PageHeader title={p.title} lede={p.lede}>
         <Actions />
       </PageHeader>
 
