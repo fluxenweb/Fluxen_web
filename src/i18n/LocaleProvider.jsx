@@ -1,28 +1,34 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { LocaleContext } from './LocaleContext';
-import { STORAGE_KEY, initialLocale } from './initialLocale';
 import en from './en';
 import ru from './ru';
-import { getMeta, routes } from '../routes';
+import { counterpart, getMeta, routes } from '../routes';
 
 const dictionaries = { en, ru };
 
+/**
+ * The page's language comes from its URL (route.locale): /services is Russian,
+ * /en/services English. Switching language opens the same page in the other one.
+ */
 export default function LocaleProvider({ route = routes[0], children }) {
-  const [locale, setLocale] = useState(initialLocale);
+  const { locale } = route;
   const t = dictionaries[locale];
 
   useEffect(() => {
-    document.documentElement.lang = locale;
+    // Keeps the tab title in step if this page is ever shown without its prerendered <head>.
     const meta = getMeta(t, route);
     document.title = meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, locale);
-    } catch {
-      /* ignore */
-    }
-  }, [locale, t, route]);
+  }, [t, route]);
 
-  const value = useMemo(() => ({ locale, setLocale, t }), [locale, t]);
+  const value = useMemo(
+    () => ({
+      locale,
+      t,
+      /** URL of this page in another language. */
+      hrefFor: (code) => counterpart(route, code).path,
+    }),
+    [locale, t, route],
+  );
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }

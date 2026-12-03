@@ -1,6 +1,7 @@
 import Contact from '../components/Contact';
 import Reveal from '../components/Reveal';
 import { useLocale } from '../i18n/LocaleContext';
+import { useLocalHref } from '../RouteContext';
 import { MoreLink, PageHeader } from './PageParts';
 import styles from './Page.module.css';
 
@@ -8,6 +9,7 @@ import styles from './Page.module.css';
 export default function FaqPage() {
   const { t } = useLocale();
   const p = t.pages.faq;
+  const href = useLocalHref();
 
   return (
     <>
@@ -20,7 +22,7 @@ export default function FaqPage() {
               <h2 className={`${styles.question} rise`}>{item.q}</h2>
               <div className={`${styles.answer} rise`} style={{ '--i': 1 }}>
                 <p>{item.a}</p>
-                {item.link && <MoreLink href={item.link.href}>{item.link.label}</MoreLink>}
+                {item.link && <MoreLink href={href(item.link.href)}>{item.link.label}</MoreLink>}
               </div>
             </Reveal>
           ))}

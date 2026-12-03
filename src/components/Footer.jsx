@@ -5,6 +5,7 @@ import { useInView } from '../hooks/useInView';
 import { scrollToId } from '../utils/scroll';
 import { LogoMark, LogoType } from './Logo';
 import { useLocale } from '../i18n/LocaleContext';
+import { useLocalHref } from '../RouteContext';
 import styles from './Footer.module.css';
 
 function Clock() {
@@ -24,6 +25,7 @@ function Clock() {
 export default function Footer() {
   const { t } = useLocale();
   const f = t.footer;
+  const href = useLocalHref();
   const ref = useRef(null);
   const end = useRef(null);
   const inView = useInView(ref, { threshold: 0.2 });
@@ -43,9 +45,9 @@ export default function Footer() {
         <nav className={styles.col} aria-label={f.index}>
           <h2 className={`${styles.colTitle} mono`}>{f.index}</h2>
           <ul>
-            {footerLinks.map(({ id, href }) => (
+            {footerLinks.map(({ id, href: base }) => (
               <li key={id}>
-                <a href={href} className={styles.link}>
+                <a href={href(base)} className={styles.link}>
                   {t.nav.links[id]}
                 </a>
               </li>

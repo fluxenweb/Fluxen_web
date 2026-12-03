@@ -7,7 +7,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useLockBody } from '../hooks/useLockBody';
 import { scrollToId } from '../utils/scroll';
 import { useRoute } from '../RouteContext';
-import { sectionHref } from '../routes';
+import { localize, sectionHref } from '../routes';
 import styles from './MobileMenu.module.css';
 
 export default function MobileMenu({ open, onClose, active }) {
@@ -47,7 +47,7 @@ export default function MobileMenu({ open, onClose, active }) {
       }}
     >
       <div className={`${styles.top} shell`}>
-        <a href={isHome ? '#top' : '/'} className={styles.brand} onClick={isHome ? (e) => go(e, 'top') : undefined}>
+        <a href={isHome ? '#top' : localize('/', route.locale)} className={styles.brand} onClick={isHome ? (e) => go(e, 'top') : undefined}>
           <Wordmark />
         </a>
         <button ref={closeBtn} type="button" className={`${styles.close} mono`} onClick={onClose}>

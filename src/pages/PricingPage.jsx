@@ -1,12 +1,14 @@
 import Pricing from '../components/Pricing';
 import Contact from '../components/Contact';
 import { useLocale } from '../i18n/LocaleContext';
+import { useLocalHref } from '../RouteContext';
 import { Block, Facts, PageHeader, Related } from './PageParts';
 
 /** /pricing: the price list from the home page plus what drives the cost. */
 export default function PricingPage() {
   const { t } = useLocale();
   const p = t.pages.pricing;
+  const href = useLocalHref();
 
   return (
     <>
@@ -20,8 +22,8 @@ export default function PricingPage() {
       </Block>
       <Related
         links={[
-          { href: '/services', label: t.pages.service.links.services },
-          { href: '/faq', label: t.pages.service.links.faq },
+          { href: href('/services'), label: t.pages.service.links.services },
+          { href: href('/faq'), label: t.pages.service.links.faq },
         ]}
       />
       <Contact />

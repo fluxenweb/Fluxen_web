@@ -8,6 +8,9 @@
 
 .option {
   position: relative;
+  /* Links now (/faq ↔ /en/faq); centred like the buttons they replaced. */
+  display: grid;
+  place-items: center;
   min-width: 40px;
   min-height: 40px;
   padding: 0 10px;
@@ -19,7 +22,7 @@
   color: var(--fg);
 }
 
-.option[aria-pressed='true'] {
+.option[aria-current='true'] {
   color: var(--on-accent);
 }
 

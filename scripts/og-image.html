@@ -1,9 +1,11 @@
 <!doctype html>
 <!--
-  Source of public/og-image.png (1200x630 link preview).
-  Regenerate from the project root:
+  Source of public/og-image.png and public/og-image-en.png (1200x630 link previews).
+  Regenerate from the project root (append #en to the file URL for the English one):
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
-      --window-size=1200,630 --screenshot=public/og-image.png scripts/og-image.html
+      --window-size=1200,630 --screenshot=public/og-image.png "file://$PWD/scripts/og-image.html"
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+      --window-size=1200,630 --screenshot=public/og-image-en.png "file://$PWD/scripts/og-image.html#en"
 -->
 <html lang="ru">
   <head>
@@ -102,13 +104,19 @@
         <b>FluxenWeb</b>
       </div>
       <div>
-        <p class="mono" style="margin-bottom: 26px">Сайты · Интернет-магазины · Telegram-боты · CRM</p>
-        <h1>Разработка сайтов на&nbsp;заказ<i></i></h1>
+        <p class="mono" style="margin-bottom: 26px" data-en="Websites · Online stores · Telegram bots · CRM">Сайты · Интернет-магазины · Telegram-боты · CRM</p>
+        <h1><span data-en="Custom website development">Разработка сайтов на&nbsp;заказ</span><i></i></h1>
       </div>
       <div class="foot mono">
-        <span><span class="dot"></span>Независимая цифровая студия</span>
+        <span><span class="dot"></span><span data-en="Independent digital studio">Независимая цифровая студия</span></span>
         <span class="url">fluxenweb.org</span>
       </div>
     </div>
+    <script>
+      if (location.hash === '#en') {
+        document.documentElement.lang = 'en';
+        document.querySelectorAll('[data-en]').forEach((el) => { el.textContent = el.dataset.en; });
+      }
+    </script>
   </body>
 </html>

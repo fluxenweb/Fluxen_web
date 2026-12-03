@@ -3,7 +3,7 @@ import Contact from '../components/Contact';
 import { offers } from '../data/offers';
 import { plans } from '../data/pricing';
 import { useLocale } from '../i18n/LocaleContext';
-import { useRoute } from '../RouteContext';
+import { useLocalHref, useRoute } from '../RouteContext';
 import { Actions, Block, Facts, NumberedList, PageHeader, Related } from './PageParts';
 
 /** /services/<slug>: one service — who it's for, what's included, price and timeline. */
@@ -15,6 +15,7 @@ export default function ServicePage() {
   const s = t.pages.service;
   const item = s.items[offer.id];
   const c = t.pages.common;
+  const href = useLocalHref();
 
   return (
     <>
@@ -44,9 +45,9 @@ export default function ServicePage() {
 
       <Related
         links={[
-          { href: '/pricing', label: s.links.pricing },
-          { href: '/faq', label: s.links.faq },
-          { href: '/services', label: s.links.services },
+          { href: href('/pricing'), label: s.links.pricing },
+          { href: href('/faq'), label: s.links.faq },
+          { href: href('/services'), label: s.links.services },
         ]}
       />
       <Contact />

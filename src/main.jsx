@@ -9,10 +9,9 @@ import './styles/globals.css';
 import './styles/animations.css';
 import App from './App';
 import LocaleProvider from './i18n/LocaleProvider';
-import { DEFAULT_LOCALE, initialLocale } from './i18n/initialLocale';
 import { prefersReducedMotion } from './hooks/useReducedMotion';
 import { RouteContext } from './RouteContext';
-import { getRoute } from './routes';
+import { getRoute, normalizePath } from './routes';
 
 const container = document.getElementById('root');
 const route = getRoute(window.location.pathname);
@@ -26,11 +25,13 @@ const app = (
   </StrictMode>
 );
 
-// The build prerenders each page in DEFAULT_LOCALE with full motion (scripts/prerender.mjs).
-// Hydrate that HTML when the visitor gets the same page; otherwise (another
-// language, reduced motion, or the dev server) render from scratch as before.
-const canHydrate =
-  container.hasChildNodes() && initialLocale() === DEFAULT_LOCALE && !prefersReducedMotion();
+// The build prerenders every page, in its URL's language, with full motion (scripts/prerender.mjs).
+// Hydrate that HTML only when it is this page's own (its canonical matches the URL).
+// Otherwise render from scratch: reduced motion (no intro loader), the dev server
+// (empty #root), or a server that answered with another page's HTML.
+const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href');
+const servedPath = canonical ? normalizePath(new URL(canonical).pathname) : null;
+const canHydrate = container.hasChildNodes() && servedPath === route.path && !prefersReducedMotion();
 
 if (canHydrate) {
   hydrateRoot(container, app);

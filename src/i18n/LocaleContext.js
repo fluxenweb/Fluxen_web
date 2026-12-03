@@ -1,8 +1,8 @@
 import { createContext, useContext } from 'react';
-import en from './en';
+import ru from './ru';
 
-export const LOCALES = ['en', 'ru'];
+export { LOCALES } from '../routes';
 
-export const LocaleContext = createContext({ locale: 'en', setLocale: () => {}, t: en });
+export const LocaleContext = createContext({ locale: 'ru', t: ru, hrefFor: () => '/' });
 
 export const useLocale = () => useContext(LocaleContext);

@@ -8,7 +8,7 @@ import { navLinks } from '../config/site';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useScrolled } from '../hooks/useScrolled';
 import { useRoute } from '../RouteContext';
-import { sectionHref } from '../routes';
+import { localize, sectionHref } from '../routes';
 import styles from './Navbar.module.css';
 
 const ids = navLinks;
@@ -61,7 +61,7 @@ export default function Navbar() {
     <>
       <header className={styles.nav} data-scrolled={scrolled || undefined}>
         <div className={`${styles.inner} shell`}>
-          <a href={isHome ? '#top' : '/'} className={styles.brand} aria-label={isHome ? t.nav.home : t.pages.common.home}>
+          <a href={isHome ? '#top' : localize('/', route.locale)} className={styles.brand} aria-label={isHome ? t.nav.home : t.pages.common.home}>
             <Wordmark />
           </a>
 

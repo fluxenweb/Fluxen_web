@@ -6,6 +6,7 @@ import Reveal from '../components/Reveal';
 import { offers } from '../data/offers';
 import { plans } from '../data/pricing';
 import { useLocale } from '../i18n/LocaleContext';
+import { useLocalHref } from '../RouteContext';
 import { Actions, PageHeader, Related } from './PageParts';
 import page from './Page.module.css';
 import rows from '../components/Pricing.module.css';
@@ -16,6 +17,7 @@ function OfferRow({ offer, index }) {
   const c = t.pages.common;
   const plan = plans.find((p) => p.id === offer.plan);
   const copy = t.pricing.plans[offer.plan];
+  const href = useLocalHref();
 
   return (
     <Reveal as="li" className={rows.row} threshold={0.25}>
@@ -33,7 +35,7 @@ function OfferRow({ offer, index }) {
             <span className={`${rows.currency} mono`}>{c.currency}</span>
           </span>
         </p>
-        <a href={`/services/${offer.slug}`} className={rows.go}>
+        <a href={href(`/services/${offer.slug}`)} className={rows.go}>
           <ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" />
           <span className="visually-hidden">
             {c.more}: {copy.title}
@@ -47,6 +49,7 @@ function OfferRow({ offer, index }) {
 export default function ServicesPage() {
   const { t } = useLocale();
   const p = t.pages.services;
+  const href = useLocalHref();
 
   return (
     <>
@@ -69,8 +72,8 @@ export default function ServicesPage() {
       <Process />
       <Related
         links={[
-          { href: '/pricing', label: t.pages.service.links.pricing },
-          { href: '/faq', label: t.pages.service.links.faq },
+          { href: href('/pricing'), label: t.pages.service.links.pricing },
+          { href: href('/faq'), label: t.pages.service.links.faq },
         ]}
       />
       <Contact />

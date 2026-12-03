@@ -1,19 +1,38 @@
 /**
- * The site's pages. Each one is prerendered to dist/<path>/index.html
- * (scripts/prerender.mjs) and listed in the sitemap (scripts/sitemap.mjs).
- * Plain JS on purpose: the Node build scripts import it too.
+ * The site's pages, in every language. Each one is prerendered to
+ * dist/<path>/index.html (scripts/prerender.mjs) and listed in the sitemap
+ * (scripts/sitemap.mjs). Plain JS on purpose: the Node build scripts import it too.
+ *
+ * The URL alone decides the language: Russian lives at the root (/services),
+ * English under /en (/en/services). Nothing redirects by browser language or IP.
  */
 import { offers } from './data/offers.js';
 
-export const routes = [
-  { path: '/', page: 'home' },
-  { path: '/services', page: 'services' },
-  ...offers.map((offer) => ({ path: `/services/${offer.slug}`, page: 'service', offer: offer.id })),
-  { path: '/pricing', page: 'pricing' },
-  { path: '/faq', page: 'faq' },
-  { path: '/about', page: 'about' },
-  { path: '/contact', page: 'contact' },
+export const LOCALES = ['ru', 'en'];
+export const DEFAULT_LOCALE = 'ru';
+/** Shown to visitors whose language is neither (hreflang x-default). */
+export const X_DEFAULT_LOCALE = 'en';
+
+const pages = [
+  { base: '/', page: 'home' },
+  { base: '/services', page: 'services' },
+  ...offers.map((offer) => ({ base: `/services/${offer.slug}`, page: 'service', offer: offer.id })),
+  { base: '/pricing', page: 'pricing' },
+  { base: '/faq', page: 'faq' },
+  { base: '/about', page: 'about' },
+  { base: '/contact', page: 'contact' },
 ];
+
+/** A language-neutral path ("/services") in the given language ("/en/services"). */
+export function localize(base, locale) {
+  if (locale === DEFAULT_LOCALE) return base;
+  return base === '/' ? `/${locale}` : `/${locale}${base}`;
+}
+
+/** Every page in every language: { path, base, page, offer?, locale }. */
+export const routes = LOCALES.flatMap((locale) =>
+  pages.map((p) => ({ ...p, locale, path: localize(p.base, locale) })),
+);
 
 /** Home-page sections each page also shows, so menu anchors can stay on the page. */
 const sectionsOnPage = {
@@ -33,12 +52,21 @@ export function normalizePath(path) {
 
 export function getRoute(path) {
   const clean = normalizePath(path);
-  return routes.find((route) => route.path === clean) ?? routes[0];
+  const found = routes.find((route) => route.path === clean);
+  if (found) return found;
+  // Unknown path: the home page of the language its prefix names.
+  const locale = LOCALES.find((l) => l !== DEFAULT_LOCALE && clean.startsWith(`/${l}/`)) ?? DEFAULT_LOCALE;
+  return routes.find((route) => route.page === 'home' && route.locale === locale);
+}
+
+/** The same page in another language. */
+export function counterpart(route, locale) {
+  return routes.find((r) => r.base === route.base && r.locale === locale);
 }
 
 /** Link to a home-page section: an in-page anchor when this page has it, else via the home page. */
 export function sectionHref(route, id) {
-  return sectionsOnPage[route.page]?.includes(id) ? `#${id}` : `/#${id}`;
+  return sectionsOnPage[route.page]?.includes(id) ? `#${id}` : `${localize('/', route.locale)}#${id}`;
 }
 
 /** Title and description of a page in the given dictionary. */
@@ -54,7 +82,8 @@ export function getMeta(t, route) {
  */
 export function getCrumbs(t, route) {
   const c = t.pages.common;
-  const home = { href: '/', label: c.home };
+  const at = (base) => localize(base, route.locale);
+  const home = { href: at('/'), label: c.home };
   switch (route.page) {
     case 'home':
       return [home];
@@ -63,7 +92,7 @@ export function getCrumbs(t, route) {
     case 'service':
       return [
         home,
-        { href: '/services', label: c.services },
+        { href: at('/services'), label: c.services },
         { href: route.path, label: t.pages.service.items[route.offer].name },
       ];
     default:
