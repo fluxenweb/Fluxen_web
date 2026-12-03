@@ -11,6 +11,9 @@ import styles from './Navbar.module.css';
 
 const ids = navLinks;
 
+// useLayoutEffect in the browser; plain useEffect during the build-time prerender.
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 /** Text that rolls up to a duplicate of itself on hover. */
 export function Roll({ children }) {
   return (
@@ -44,7 +47,7 @@ export default function Navbar() {
   }, [active]);
 
   // Re-measure when the language changes, since link widths change with it.
-  useLayoutEffect(measure, [measure, locale]);
+  useIsomorphicLayoutEffect(measure, [measure, locale]);
   useEffect(() => {
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);

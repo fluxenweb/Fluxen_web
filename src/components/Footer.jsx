@@ -14,7 +14,8 @@ function Clock() {
     return () => clearInterval(id);
   }, []);
   return (
-    <time dateTime={now.toISOString()} className={styles.clock}>
+    // The prerendered HTML holds the build time; the browser swaps in the real time.
+    <time dateTime={now.toISOString()} className={styles.clock} suppressHydrationWarning>
       {now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })}
     </time>
   );
@@ -93,7 +94,7 @@ export default function Footer() {
       </div>
 
       <div ref={end} className={`${styles.bottom} shell mono`}>
-        <span>{f.rights(year)}</span>
+        <span suppressHydrationWarning>{f.rights(year)}</span>
         <span className={styles.status}>
           <span className={styles.statusDot} aria-hidden="true" />
           {f.status} <Clock />
