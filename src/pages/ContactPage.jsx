@@ -18,7 +18,14 @@ export default function ContactPage() {
       <Block id="channels-title" title={p.channelsTitle}>
         <Facts
           rows={[
-            [p.email, <a href={`mailto:${site.email}`}>{site.email}</a>, p.response],
+            [
+              p.email,
+              <a href={`mailto:${site.email}`}>{site.email}</a>,
+              <span>
+                {p.response}. {p.emailAlt}
+                <a href={`mailto:${site.emailAlt}`}>{site.emailAlt}</a>
+              </span>,
+            ],
             [
               p.telegram,
               <a href={site.telegram} {...external}>

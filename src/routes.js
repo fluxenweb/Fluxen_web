@@ -22,6 +22,7 @@ const pages = [
   { base: '/faq', page: 'faq' },
   { base: '/about', page: 'about' },
   { base: '/contact', page: 'contact' },
+  { base: '/privacy', page: 'privacy' },
 ];
 
 /** A language-neutral path ("/services") in the given language ("/en/services"). */
@@ -45,6 +46,7 @@ const sectionsOnPage = {
   portfolio: ['contact'],
   about: ['studio', 'contact'],
   contact: ['contact'],
+  privacy: [],
 };
 
 export function normalizePath(path) {

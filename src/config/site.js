@@ -5,7 +5,9 @@ export const site = {
   name: 'FluxenWeb',
   // Canonical origin (with www): used for the sitemap and robots.txt.
   url: 'https://www.fluxenweb.org',
-  email: 'fluxenweb@gmail.com',
+  email: 'info@fluxenweb.org',
+  // Older address, still read; shown second on the contact page.
+  emailAlt: 'fluxenweb@gmail.com',
   telegram: 'https://t.me/fluxen_web',
   // Published on the contact page; the same number is on Telegram as @Phijoicya.
   phone: '+998901009209',
@@ -41,4 +43,5 @@ export const footerLinks = [
   { id: 'studio', href: '/about' },
   { id: 'faq', href: '/faq' },
   { id: 'contact', href: '/contact' },
+  { id: 'privacy', href: '/privacy' },
 ];

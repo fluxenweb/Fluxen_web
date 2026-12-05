@@ -5,12 +5,13 @@ import { BRIEF_EVENT } from '../data/pricing';
 import Reveal from './Reveal';
 import Lines from './Lines';
 import { useLocale } from '../i18n/LocaleContext';
+import { useLocalHref } from '../RouteContext';
 import styles from './Contact.module.css';
 
 // Stored as stable ids so a language switch mid-form keeps the selection.
 const PROJECT_TYPES = ['website', 'landing', 'ecommerce', 'mobile', 'app', 'motion', 'other'];
 const BUDGETS = ['s', 'm', 'l', 'xl', 'unsure'];
-const EMPTY = { name: '', email: '', company: '', type: '', budget: '', message: '' };
+const EMPTY = { name: '', email: '', company: '', type: '', budget: '', message: '', consent: false };
 const MIN_MESSAGE = 20;
 const MAX_MESSAGE = 1200;
 
@@ -22,6 +23,7 @@ function validate(values) {
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) errors.email = 'emailBad';
   if (!values.type) errors.type = 'type';
   if (values.message.trim().length < MIN_MESSAGE) errors.message = 'message';
+  if (!values.consent) errors.consent = 'consent';
   return errors;
 }
 
@@ -102,18 +104,24 @@ function Choices({ name, legend, options, labels, value, onChange, error, option
 }
 
 export default function Contact() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const href = useLocalHref();
   const c = t.contact;
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [attempted, setAttempted] = useState(false);
-  const [status, setStatus] = useState('idle'); // idle | checking | ready
+  const [status, setStatus] = useState('idle'); // idle | checking | sent | ready (not sent: send by email)
+  const [trap, setTrap] = useState(''); // hidden field only bots fill in
+  const shownAt = useRef(0);
   const [copied, setCopied] = useState(false);
   const formRef = useRef(null);
   const resultRef = useRef(null);
   const timer = useRef(0);
 
   useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
 
   // A price row was chosen: pre-select that project type.
   useEffect(() => {
@@ -138,7 +146,7 @@ export default function Contact() {
     if (attempted) setErrors(validate(next));
   };
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault();
     setAttempted(true);
     const found = validate(values);
@@ -149,12 +157,27 @@ export default function Contact() {
       target?.focus();
       return;
     }
-    // No backend: we only simulate a short check, then hand the brief to the visitor's email client.
+    // api/lead.js delivers it to Telegram and email; if that fails, the visitor sends it from their mail app.
     setStatus('checking');
-    timer.current = setTimeout(() => {
-      setStatus('ready');
-      requestAnimationFrame(() => resultRef.current?.focus());
-    }, 900);
+    let sent = false;
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...values,
+          lang: locale,
+          page: window.location.pathname,
+          website: trap,
+          elapsed: Date.now() - shownAt.current,
+        }),
+      });
+      sent = res.ok;
+    } catch {
+      sent = false;
+    }
+    setStatus(sent ? 'sent' : 'ready');
+    requestAnimationFrame(() => resultRef.current?.focus());
   };
 
   const reset = () => {
@@ -162,6 +185,7 @@ export default function Contact() {
     setErrors({});
     setAttempted(false);
     setStatus('idle');
+    shownAt.current = Date.now();
     requestAnimationFrame(() => formRef.current?.querySelector('#contact-name')?.focus());
   };
 
@@ -227,8 +251,39 @@ export default function Contact() {
         </Reveal>
 
         <Reveal className={styles.formWrap} threshold={0.05}>
-          {status !== 'ready' ? (
-            <form ref={formRef} className={`${styles.form} rise`} noValidate onSubmit={onSubmit} aria-describedby="form-note">
+          {status === 'sent' ? (
+            <div ref={resultRef} className={styles.result} tabIndex={-1} aria-labelledby="result-title">
+              <span className={`${styles.resultTag} mono`}>
+                <Check size={14} aria-hidden="true" /> {c.sent.tag}
+              </span>
+              <h3 id="result-title" className={styles.resultTitle}>
+                {c.sent.title(values.name.trim().split(' ')[0])}
+              </h3>
+              <p className={styles.resultText}>
+                {c.sent.textBefore}
+                <strong>{values.email}</strong>
+                {c.sent.textAfter}
+              </p>
+              <div className={styles.resultActions}>
+                <button type="button" className={styles.secondary} onClick={reset}>
+                  <RotateCcw size={14} aria-hidden="true" />
+                  {c.sent.again}
+                </button>
+              </div>
+            </div>
+          ) : status !== 'ready' ? (
+            <form ref={formRef} className={`${styles.form} rise`} noValidate onSubmit={onSubmit}>
+              <div className={styles.trap} aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={trap}
+                  onChange={(e) => setTrap(e.target.value)}
+                />
+              </div>
               <div className={styles.row2}>
                 <Field id="contact-name" label={c.labels.name} error={msg('name')}>
                   <input
@@ -313,10 +368,31 @@ export default function Contact() {
               </Field>
 
               <div className={styles.submitRow}>
-                <p id="form-note" className={`${styles.note} mono`}>
-                  <span className={styles.noteTag}>{c.demoTag}</span>
-                  {c.demoNote}
-                </p>
+                <div className={styles.consentWrap}>
+                  <label className={styles.consent} data-invalid={errors.consent ? true : undefined}>
+                    <input
+                      id="contact-consent"
+                      type="checkbox"
+                      checked={values.consent}
+                      onChange={(e) => set('consent')(e.target.checked)}
+                      aria-invalid={errors.consent ? true : undefined}
+                      aria-describedby={errors.consent ? 'contact-consent-error' : undefined}
+                      required
+                    />
+                    <span>
+                      {c.consent.before}
+                      <a href={href('/privacy')} target="_blank" rel="noopener">
+                        {c.consent.link}
+                      </a>
+                      {c.consent.after}
+                    </span>
+                  </label>
+                  {errors.consent && (
+                    <p id="contact-consent-error" className={`${styles.error} mono`}>
+                      {msg('consent')}
+                    </p>
+                  )}
+                </div>
                 <button type="submit" className={styles.submit} disabled={status === 'checking'}>
                   {status === 'checking' ? (
                     <>

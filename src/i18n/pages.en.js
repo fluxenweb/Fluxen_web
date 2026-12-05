@@ -278,17 +278,86 @@ const pages = {
     ],
   },
 
+  privacy: {
+    meta: {
+      title: 'Personal Data Processing — FluxenWeb',
+      description:
+        'How FluxenWeb handles the data you send through the request form: what we receive, why, where it is stored and how to delete it. Email: info@fluxenweb.org.',
+    },
+    kicker: 'Personal data',
+    title: ['Personal data', 'processing'],
+    lede: 'What happens to the data you leave in the request form on this site.',
+    operator: {
+      title: 'Who processes the data',
+      who: 'Operator',
+      whoValue: 'FluxenWeb studio, Samarkand, Uzbekistan',
+      contact: 'Contact',
+      contactNote: 'For any question about your data',
+    },
+    sections: [
+      {
+        id: 'data',
+        title: 'What we receive',
+        list: [
+          'Your name and email — required so we can reply.',
+          'Company, project type and budget — if you add them.',
+          'The project description you write in the form.',
+          'The address of the page the request was sent from.',
+        ],
+        note: 'The site uses no advertising or analytics cookies or trackers. The site’s host (Vercel) keeps technical request data, such as IP address and time, in its service logs.',
+      },
+      {
+        id: 'purpose',
+        title: 'Why',
+        list: [
+          'To reply to your request.',
+          'To discuss the project, estimate the cost and prepare a contract.',
+        ],
+        note: 'We don’t use this data for mailings and don’t pass it to third parties for advertising.',
+      },
+      {
+        id: 'where',
+        title: 'Where the request goes',
+        facts: [
+          ['Telegram', 'A message to the studio’s work chat'],
+          ['Email', 'A copy to info@fluxenweb.org via the Resend service'],
+          ['Hosting', 'Vercel — the form is sent through it'],
+        ],
+        note: 'These services may store data on servers outside Uzbekistan. Only the studio team can see requests.',
+      },
+      {
+        id: 'keep',
+        title: 'How long we keep it',
+        note: 'As long as we need it for our conversation and the project. Ask us and we’ll delete it sooner.',
+      },
+    ],
+    rights: {
+      title: 'Your rights',
+      list: [
+        'Find out what data we hold about you.',
+        'Ask us to correct or delete it.',
+        'Withdraw your consent to processing.',
+      ],
+      before: 'To do so, write to ',
+      after: '.',
+    },
+    updated: {
+      title: 'Updated',
+      text: '5 December 2026. If these rules change, we’ll update this page.',
+    },
+  },
   contact: {
     meta: {
       title: 'Contact FluxenWeb — Order a Website',
       description:
-        'Message FluxenWeb on Telegram or email fluxenweb@gmail.com to order a website, store or app. We reply within a business day and estimate the cost in one day.',
+        'Message FluxenWeb on Telegram or email info@fluxenweb.org to order a website, store or app. We reply within a business day and estimate the cost in one day.',
     },
     kicker: 'Contact',
     title: ['Contact'],
     lede: 'Tell us about your project — we reply within one business day and estimate the cost within one day. No commitment.',
     channelsTitle: 'How to reach us',
     email: 'Email',
+    emailAlt: 'Also: ',
     telegram: 'Telegram',
     phone: 'Phone',
     socials: 'Social',

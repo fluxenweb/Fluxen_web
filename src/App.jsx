@@ -16,6 +16,7 @@ import FaqPage from './pages/FaqPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import PortfolioPage from './pages/PortfolioPage';
+import PrivacyPage from './pages/PrivacyPage';
 import { useLocale } from './i18n/LocaleContext';
 import { useRoute } from './RouteContext';
 
@@ -27,6 +28,7 @@ const pages = {
   about: AboutPage,
   contact: ContactPage,
   portfolio: PortfolioPage,
+  privacy: PrivacyPage,
 };
 
 function Home({ ready }) {
