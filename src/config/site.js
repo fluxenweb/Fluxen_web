@@ -37,6 +37,7 @@ export const navLinks = ['pricing', 'services', 'studio', 'contact'];
 export const footerLinks = [
   { id: 'pricing', href: '/pricing' },
   { id: 'services', href: '/services' },
+  { id: 'work', href: '/portfolio' },
   { id: 'studio', href: '/about' },
   { id: 'faq', href: '/faq' },
   { id: 'contact', href: '/contact' },

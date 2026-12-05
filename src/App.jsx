@@ -15,6 +15,7 @@ import PricingPage from './pages/PricingPage';
 import FaqPage from './pages/FaqPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import PortfolioPage from './pages/PortfolioPage';
 import { useLocale } from './i18n/LocaleContext';
 import { useRoute } from './RouteContext';
 
@@ -25,6 +26,7 @@ const pages = {
   faq: FaqPage,
   about: AboutPage,
   contact: ContactPage,
+  portfolio: PortfolioPage,
 };
 
 function Home({ ready }) {

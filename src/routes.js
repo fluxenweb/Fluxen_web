@@ -18,6 +18,7 @@ const pages = [
   { base: '/services', page: 'services' },
   ...offers.map((offer) => ({ base: `/services/${offer.slug}`, page: 'service', offer: offer.id })),
   { base: '/pricing', page: 'pricing' },
+  { base: '/portfolio', page: 'portfolio' },
   { base: '/faq', page: 'faq' },
   { base: '/about', page: 'about' },
   { base: '/contact', page: 'contact' },
@@ -41,6 +42,7 @@ const sectionsOnPage = {
   service: ['contact'],
   pricing: ['pricing', 'contact'],
   faq: ['contact'],
+  portfolio: ['contact'],
   about: ['studio', 'contact'],
   contact: ['contact'],
 };

@@ -9,7 +9,7 @@ const en = {
   skip: 'Skip to content',
   availability: 'Taking on new projects',
   nav: {
-    links: { pricing: 'Pricing', services: 'Services', studio: 'Studio', contact: 'Contact', faq: 'FAQ' },
+    links: { pricing: 'Pricing', services: 'Services', studio: 'Studio', contact: 'Contact', faq: 'FAQ', work: 'Work' },
     cta: 'Let’s talk',
     menu: 'Menu',
     close: 'Close',

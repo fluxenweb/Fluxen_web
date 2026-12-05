@@ -192,6 +192,7 @@ const pages = {
       {
         q: 'How do I choose a web design studio?',
         a: 'Look at the studio’s work and ask who exactly will build your project, how the process works and what happens after launch. With us you talk directly to the people who design and build your project — no middlemen.',
+        link: { href: '/portfolio', label: 'Our work' },
       },
       {
         q: 'What do you need from me to get started?',
@@ -222,6 +223,40 @@ const pages = {
         link: { href: '/services/mobile-app', label: 'Mobile apps' },
       },
     ],
+  },
+
+  portfolio: {
+    meta: {
+      title: 'Portfolio: Websites & CRM by FluxenWeb',
+      description:
+        'Work by FluxenWeb: a website for the IKROM SHASHLIK grill house, and a website plus CRM for the Luma Kids garment workshop. What we built, with live links.',
+    },
+    kicker: 'Work',
+    title: ['Our', 'work'],
+    lede: 'Projects we designed, built and launched for our clients.',
+    client: 'Client',
+    built: 'What we built',
+    site: 'Website',
+    items: {
+      ikrom: {
+        name: 'IKROM SHASHLIK',
+        client: 'IKROM SHASHLIK, a grill house making shashlik since 1993 and open around the clock.',
+        built: 'A website in Uzbek and Russian: a menu with categories and search, a cart for orders, table booking, the restaurant’s story and contacts.',
+        alt: 'Hero of the IKROM SHASHLIK website',
+      },
+      lumaSite: {
+        name: 'Luma Kids — website',
+        client: 'Luma Kids, a garment workshop in Uzbekistan making knitwear for children aged 2–12 for shops, brands and wholesale partners.',
+        built: 'A website for wholesale buyers: a model catalogue, batch requests straight from the site, wholesale terms and a look at production. The site is connected to the workshop’s CRM.',
+        alt: 'Hero of the Luma Kids website: “Children’s clothing wholesale”',
+      },
+      lumaCrm: {
+        name: 'Luma Kids — CRM',
+        client: 'The same Luma Kids workshop.',
+        built: 'The workshop’s internal CRM. It is connected to the website: data flows between the CRM and the site in both directions.',
+        access: 'Private system for staff',
+      },
+    },
   },
 
   about: {

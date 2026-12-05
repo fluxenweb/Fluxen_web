@@ -82,6 +82,15 @@
   grid-column: 6 / -1;
 }
 
+/* Portfolio: screenshot of the live site above its facts */
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 28px;
+  border: 1px solid var(--line);
+}
+
 /* Plain list with hairlines */
 .list {
   border-bottom: 1px solid var(--line-strong);

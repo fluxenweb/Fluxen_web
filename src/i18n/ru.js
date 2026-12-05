@@ -17,7 +17,7 @@ const ru = {
   skip: 'Перейти к содержанию',
   availability: 'Принимаем новые проекты',
   nav: {
-    links: { pricing: 'Цены', services: 'Услуги', studio: 'Студия', contact: 'Контакты', faq: 'Вопросы' },
+    links: { pricing: 'Цены', services: 'Услуги', studio: 'Студия', contact: 'Контакты', faq: 'Вопросы', work: 'Работы' },
     cta: 'Обсудить проект',
     menu: 'Меню',
     close: 'Закрыть',
