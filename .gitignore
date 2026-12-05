@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.local
 dist-ssr
+
+# Audit screenshots: kept locally, not in the repository
+seo-baseline/
