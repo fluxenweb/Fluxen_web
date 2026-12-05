@@ -254,6 +254,7 @@ const pages = {
     channelsTitle: 'Как с нами связаться',
     email: 'Почта',
     telegram: 'Telegram',
+    phone: 'Телефон',
     socials: 'Соцсети',
     response: 'Ответим в течение рабочего дня',
   },

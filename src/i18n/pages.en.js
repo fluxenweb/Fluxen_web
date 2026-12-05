@@ -254,6 +254,7 @@ const pages = {
     channelsTitle: 'How to reach us',
     email: 'Email',
     telegram: 'Telegram',
+    phone: 'Phone',
     socials: 'Social',
     response: 'We reply within one business day',
   },

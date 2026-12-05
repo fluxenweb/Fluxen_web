@@ -62,6 +62,7 @@ FluxenWeb is an independent digital studio. We design and build websites, online
 | Сайт (RU) | https://www.fluxenweb.org/ |
 | Сайт (EN) | https://www.fluxenweb.org/en |
 | Почта | fluxenweb@gmail.com |
+| Телефон | +998 90 100 92 09 (Telegram: @Phijoicya) |
 | Telegram | https://t.me/fluxen_web |
 | Instagram | https://www.instagram.com/fluxen_web/ |
 | GitHub | https://github.com/fluxenweb |

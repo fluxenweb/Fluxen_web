@@ -48,6 +48,7 @@ export function buildLlmsTxt(dictionaries) {
     '## Contact',
     '',
     `- Email: ${site.email}`,
+    `- Phone: ${site.phoneDisplay} (also on Telegram: ${site.phoneTelegram})`,
     `- Telegram: ${site.telegram}`,
     ...site.socials.filter((s) => s.label !== 'Telegram').map((s) => `- ${s.label}: ${s.href}`),
     '',

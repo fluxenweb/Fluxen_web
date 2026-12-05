@@ -26,6 +26,16 @@ export default function ContactPage() {
               </a>,
             ],
             [
+              p.phone,
+              <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>,
+              <span>
+                Telegram:{' '}
+                <a href={site.phoneTelegram} {...external}>
+                  {handle(site.phoneTelegram)}
+                </a>
+              </span>,
+            ],
+            [
               p.socials,
               <span>
                 {others.map((s, i) => (

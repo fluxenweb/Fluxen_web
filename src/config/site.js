@@ -7,6 +7,10 @@ export const site = {
   url: 'https://www.fluxenweb.org',
   email: 'fluxenweb@gmail.com',
   telegram: 'https://t.me/fluxen_web',
+  // Published on the contact page; the same number is on Telegram as @Phijoicya.
+  phone: '+998901009209',
+  phoneDisplay: '+998 90 100 92 09',
+  phoneTelegram: 'https://t.me/Phijoicya',
   socials: [
     { label: 'Telegram', href: 'https://t.me/fluxen_web' },
     { label: 'Instagram', href: 'https://www.instagram.com/fluxen_web/' },
