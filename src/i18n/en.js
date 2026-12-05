@@ -4,7 +4,7 @@ const en = {
   meta: {
     title: 'Custom Website Development | FluxenWeb',
     description:
-      'FluxenWeb designs and builds custom websites, online stores, Telegram bots, mobile apps and CRM systems, from first idea to launch. Tell us about your project.',
+      'FluxenWeb designs and builds custom websites, online stores, mobile apps and CRM systems in Uzbekistan and worldwide, from first idea to launch. Let’s talk.',
   },
   skip: 'Skip to content',
   availability: 'Taking on new projects',
@@ -49,10 +49,6 @@ const en = {
     popular: 'Popular',
     discuss: (title) => `Discuss a project: ${title}`,
     plans: {
-      bot: {
-        title: 'Telegram bot',
-        text: 'Orders, bookings, payments and support right inside Telegram — working for you 24/7.',
-      },
       corporate: {
         title: 'Corporate website',
         text: 'A fast, polished site that builds trust and brings in new clients.',
@@ -189,7 +185,6 @@ const en = {
     optional: ' (optional)',
     placeholder: 'What are you building, who is it for, and when would you like to launch?',
     types: {
-      bot: 'Telegram bot',
       website: 'Website',
       landing: 'Landing page',
       ecommerce: 'E-commerce',

@@ -4,7 +4,6 @@
  * Copy lives in src/i18n/pages.*.js under service.items[id].
  */
 export const offers = [
-  { id: 'bot', slug: 'telegram-bot', plan: 'bot', type: 'bot' },
   { id: 'corporate', slug: 'corporate-website', plan: 'corporate', type: 'website' },
   { id: 'ecommerce', slug: 'online-store', plan: 'ecommerce', type: 'ecommerce' },
   { id: 'mobile', slug: 'mobile-app', plan: 'mobile', type: 'mobile' },

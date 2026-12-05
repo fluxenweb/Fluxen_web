@@ -100,7 +100,7 @@ function service(t, route) {
     url: absolute(route.path),
     provider: { '@id': ORG_ID },
     areaServed: site.areaServed,
-    // The starting price is published on the page ("от 1 299 000 сум").
+    // The starting price is published on the page ("от 4 990 000 сум").
     offers: {
       '@type': 'Offer',
       url: absolute(route.path),

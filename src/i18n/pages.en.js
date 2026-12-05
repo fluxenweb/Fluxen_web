@@ -22,9 +22,9 @@ const pages = {
 
   services: {
     meta: {
-      title: 'Services: Websites, Stores, Bots & CRM | FluxenWeb',
+      title: 'Services: Websites, Stores, Apps & CRM | FluxenWeb',
       description:
-        'Custom corporate websites, online stores, Telegram bots, mobile apps and CRM systems. Prices from 1,299,000 UZS. Pick a service and tell us about your project.',
+        'Custom corporate websites, online stores, mobile apps and CRM systems, built in Uzbekistan for clients worldwide. Prices from 4,990,000 UZS. Pick a service.',
     },
     kicker: 'Services',
     title: ['Website and', 'digital product', 'development'],
@@ -41,29 +41,6 @@ const pages = {
       services: 'Other services',
     },
     items: {
-      bot: {
-        meta: {
-          title: 'Custom Telegram Bot Development | FluxenWeb',
-          description:
-            'Telegram bots for orders, bookings, payments and customer support, designed, built and launched around your business. From 1,299,000 UZS. Let’s talk.',
-        },
-        name: 'Telegram bot',
-        title: ['Custom', 'Telegram bot', 'development'],
-        lede: 'Orders, bookings, payments and support right inside Telegram — working for you 24/7.',
-        forWhom: [
-          'Cafés, shops and services that take orders in Telegram',
-          'Salons, clinics and studios with online booking',
-          'Companies that want fast customer support without extra staff',
-        ],
-        includes: [
-          'Conversation flows and menu structure',
-          'Orders and online booking',
-          'In-bot payments [TO CONFIRM: which payment providers]',
-          'Notifications for your team',
-          'Launch and support after release',
-        ],
-        timeline: '[TO FILL: timeline]',
-      },
       corporate: {
         meta: {
           title: 'Corporate Website Development | FluxenWeb',
@@ -167,7 +144,7 @@ const pages = {
     meta: {
       title: 'How Much Does a Website Cost? Pricing | FluxenWeb',
       description:
-        'Prices for websites, online stores, Telegram bots, mobile apps and CRM, from 1,299,000 UZS. What drives the cost and how we estimate it within one business day.',
+        'Prices for websites, online stores, mobile apps and CRM systems, from 4,990,000 UZS. What drives the cost and how we estimate it within one business day.',
     },
     kicker: 'Pricing',
     title: ['How much does', 'a website', 'cost?'],
@@ -200,12 +177,12 @@ const pages = {
     items: [
       {
         q: 'Where can I order a website?',
-        a: 'At FluxenWeb, an independent studio building websites, online stores, Telegram bots, mobile apps and CRM systems. We take on the whole project, from idea and design to launch and support. Message us on Telegram or by email — we reply within one business day.',
+        a: 'At FluxenWeb, an independent studio building websites, online stores, mobile apps and CRM systems. We take on the whole project, from idea and design to launch and support. Message us on Telegram or by email — we reply within one business day.',
         link: { href: '/services', label: 'All services' },
       },
       {
         q: 'How much does website development cost?',
-        a: 'A corporate website starts at 4,990,000 UZS, an online store at 7,990,000 UZS and a Telegram bot at 1,299,000 UZS. The final price depends on scope and complexity. We’ll give you an exact figure from your brief within one day.',
+        a: 'A corporate website starts at 4,990,000 UZS, an online store at 7,990,000 UZS, a mobile app at 12,999,000 UZS and a CRM at 20,000,000 UZS. The final price depends on scope and complexity. We’ll give you an exact figure from your brief within one day.',
         link: { href: '/pricing', label: 'Prices and what drives them' },
       },
       {
@@ -240,9 +217,9 @@ const pages = {
         a: 'Yes. We work remotely with startups and companies worldwide.',
       },
       {
-        q: 'Do you build Telegram bots and mobile apps?',
-        a: 'Yes. Telegram bots start at 1,299,000 UZS and iOS and Android apps at 12,999,000 UZS. We also build CRM systems and business automation, from 20,000,000 UZS.',
-        link: { href: '/services/telegram-bot', label: 'Telegram bots' },
+        q: 'Do you build mobile apps?',
+        a: 'Yes. We build cross-platform iOS and Android apps with React Native, from 12,999,000 UZS. We also build CRM systems and business automation, from 20,000,000 UZS.',
+        link: { href: '/services/mobile-app', label: 'Mobile apps' },
       },
     ],
   },
@@ -269,7 +246,7 @@ const pages = {
     meta: {
       title: 'Contact FluxenWeb — Order a Website',
       description:
-        'Message FluxenWeb on Telegram or email fluxenweb@gmail.com to order a website, bot or app. We reply within a business day and estimate the cost in one day.',
+        'Message FluxenWeb on Telegram or email fluxenweb@gmail.com to order a website, store or app. We reply within a business day and estimate the cost in one day.',
     },
     kicker: 'Contact',
     title: ['Contact'],
