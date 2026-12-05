@@ -86,7 +86,7 @@ const pages = {
           'Performance optimisation and accessibility checks',
           'Launch and support after release',
         ],
-        timeline: '[TO FILL: timeline]',
+        timeline: '1–4 weeks',
       },
       ecommerce: {
         meta: {
@@ -105,12 +105,12 @@ const pages = {
         includes: [
           'Store and product page design',
           'Catalogue, cart and checkout',
-          'Online payments [TO CONFIRM: which payment providers]',
+          'Online payments: Click, Payme, Uzum, Rahmat and others on request',
           'Product and order management',
           'Checkout optimisation',
           'Launch and support after release',
         ],
-        timeline: '[TO FILL: timeline]',
+        timeline: '3–8 weeks',
       },
       mobile: {
         meta: {
@@ -120,7 +120,7 @@ const pages = {
         },
         name: 'Mobile app',
         title: ['Mobile app', 'development'],
-        lede: 'Native iOS and Android apps with well-thought-out features and UX. [TO CONFIRM: native or cross-platform]',
+        lede: 'Cross-platform iOS and Android apps built with React Native: one codebase, well-thought-out features and UX.',
         forWhom: [
           'Services customers use every day',
           'Businesses that want to live on the customer’s phone, not only in a browser',
@@ -131,10 +131,10 @@ const pages = {
           'Interface design for iOS and Android',
           'App development',
           'Integration with your website, CRM or server',
-          'Publishing to the App Store and Google Play [TO CONFIRM]',
+          'Publishing to Google Play and the App Store (App Store at extra cost)',
           'Support after release',
         ],
-        timeline: '[TO FILL: timeline]',
+        timeline: '4–10 weeks',
       },
       crm: {
         meta: {
@@ -155,10 +155,10 @@ const pages = {
           'CRM and admin panel interfaces',
           'Dashboards and data visualisation',
           'Automation of routine tasks',
-          'Integrations with your website, Telegram and other services [TO CONFIRM: which]',
+          'Integrations with your website, server and Telegram',
           'Rollout and support after release',
         ],
-        timeline: '[TO FILL: timeline]',
+        timeline: '3–10 weeks',
       },
     },
   },
@@ -184,7 +184,7 @@ const pages = {
     how: [
       ['01', 'You send a brief through the form or message us on Telegram.'],
       ['02', 'Within one business day we assess the scope and give you a price.'],
-      ['03', 'We agree scope, timeline and payment: [TO FILL: contract, prepayment, staged payments].'],
+      ['03', 'We put scope, timeline and payment in a contract. A 10–20% prepayment covers kick-off, domain and server; the rest is paid after delivery.'],
     ],
   },
 
@@ -210,7 +210,7 @@ const pages = {
       },
       {
         q: 'How long does it take to build a website?',
-        a: 'It depends on scope: [TO FILL: e.g. “a corporate website takes from N weeks”]. We give you an exact timeline after the brief and agree it before work starts.',
+        a: 'It depends on scope: a corporate website takes 1–4 weeks, an online store 3–8 weeks, a CRM 3–10 weeks and a mobile app 4–10 weeks. We give you an exact timeline after the brief and agree it before work starts.',
       },
       {
         q: 'How do I choose a web design studio?',
@@ -218,12 +218,12 @@ const pages = {
       },
       {
         q: 'What do you need from me to get started?',
-        a: 'A short brief: what the project is, who it’s for, your deadline and budget. You can fill it in on the site or just message us on Telegram. Next comes [TO FILL: contract, prepayment].',
+        a: 'A short brief: what the project is, who it’s for, your deadline and budget. You can fill it in on the site or just message us on Telegram. Next comes a contract and a 10–20% prepayment for kick-off, domain and server; you pay the rest after delivery.',
         link: { href: '/contact', label: 'Fill in a brief' },
       },
       {
         q: 'Do you offer support after launch?',
-        a: 'Yes, support after release is part of how we work: a project should keep working after launch. [TO FILL: support terms — duration, price].',
+        a: 'Yes. For the first month after launch we fix any bugs free of charge, and serious bugs are covered by a 6-month warranty.',
       },
       {
         q: 'Can I order only design or only development?',
@@ -259,9 +259,9 @@ const pages = {
     factsTitle: 'At a glance',
     facts: [
       ['Format', 'Remote, with startups and companies worldwide'],
-      ['City', '[TO FILL: city]'],
-      ['Founded', '[TO FILL]'],
-      ['Team', '[TO FILL: team size]'],
+      ['City', 'Samarkand, Uzbekistan'],
+      ['Founded', '2026'],
+      ['Team', '3 people'],
     ],
   },
 

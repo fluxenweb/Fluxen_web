@@ -4,7 +4,7 @@
  * the result into <head>; it never touches the visible markup.
  *
  * Rule: describe only what the page itself shows. No ratings or reviews, no
- * address or phone until they are published on the site.
+ * street address until it is published on the site.
  */
 import { site } from '../config/site.js';
 import { offers } from '../data/offers.js';
@@ -36,6 +36,8 @@ function organization(t) {
     sameAs: site.socials.map((s) => s.href),
     areaServed: site.areaServed,
     knowsLanguage: site.languages,
+    foundingDate: site.foundingYear,
+    address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.country },
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',

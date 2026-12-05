@@ -19,7 +19,11 @@ export const site = {
   languages: ['ru', 'en'],
   // Local clients first (prices in UZS), remote work worldwide (stated in the contact section).
   areaServed: ['Uzbekistan', 'Worldwide'],
-  // Not published yet, so not in the markup: street address, phone, founding year.
+  // Shown on the About page (src/i18n/pages.*.js, about.facts); keep both in step.
+  foundingYear: '2026',
+  city: 'Samarkand',
+  country: 'UZ',
+  // Not published, so not in the markup: street address.
 };
 
 // Section ids; labels are translated in src/i18n.

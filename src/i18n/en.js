@@ -7,7 +7,7 @@ const en = {
       'FluxenWeb designs and builds custom websites, online stores, Telegram bots, mobile apps and CRM systems, from first idea to launch. Tell us about your project.',
   },
   skip: 'Skip to content',
-  availability: 'Booking projects for Q1 2027',
+  availability: 'Taking on new projects',
   nav: {
     links: { pricing: 'Pricing', services: 'Services', studio: 'Studio', contact: 'Contact', faq: 'FAQ' },
     cta: 'Let’s talk',
@@ -63,7 +63,7 @@ const en = {
       },
       mobile: {
         title: 'Mobile app',
-        text: 'Native iOS and Android apps with well-thought-out features and UX.',
+        text: 'iOS and Android apps built with React Native, with well-thought-out features and UX.',
       },
       crm: {
         title: 'CRM & automation',
