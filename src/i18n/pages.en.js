@@ -255,6 +255,7 @@ const pages = {
         client: 'The same Luma Kids workshop.',
         built: 'The workshop’s internal CRM. It is connected to the website: data flows between the CRM and the site in both directions.',
         access: 'Private system for staff',
+        alt: 'Luma Kids CRM dashboard: section menu (clients, orders, stock, production) and a server connection check',
       },
     },
   },

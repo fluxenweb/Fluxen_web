@@ -35,8 +35,8 @@ export default function PortfolioPage() {
                 className={styles.shot}
                 src={project.image}
                 alt={item.alt}
-                width="1200"
-                height="750"
+                width={project.width || 1200}
+                height={project.height || 750}
                 loading="lazy"
                 decoding="async"
               />
