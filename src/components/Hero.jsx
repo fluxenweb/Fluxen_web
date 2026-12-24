@@ -112,7 +112,7 @@ export default function Hero({ ready }) {
             {t.availability}
           </span>
         </p>
-        <a href="#pricing" className={`${styles.scroll} rise mono`} style={{ '--i': 9 }}>
+        <a href="#pricing" className={`${styles.scroll} rise mono`} style={{ '--i': 9 }} aria-label={h.scroll}>
           <span className={styles.scrollTrack} aria-hidden="true">
             <span className={styles.scrollThumb} />
           </span>

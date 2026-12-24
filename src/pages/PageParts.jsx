@@ -141,10 +141,10 @@ export function MoreLink({ href, children }) {
 }
 
 /** Row of related links at the end of a page. */
-export function Related({ links }) {
+export function Related({ links, title }) {
   const { t } = useLocale();
   return (
-    <Block id="related-title" title={t.pages.common.related}>
+    <Block id="related-title" title={title ?? t.pages.common.related}>
       <div className={styles.related}>
         {links.map((link) => (
           <MoreLink key={link.href} href={link.href}>

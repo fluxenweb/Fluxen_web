@@ -13,6 +13,9 @@ import { prefersReducedMotion } from './hooks/useReducedMotion';
 import { RouteContext } from './RouteContext';
 import { getRoute, normalizePath } from './routes';
 
+// The app has started, so reveal effects can run: cancel the "show everything" fallback in index.html.
+clearTimeout(window.fwRevealFallback);
+
 const container = document.getElementById('root');
 const route = getRoute(window.location.pathname);
 const app = (

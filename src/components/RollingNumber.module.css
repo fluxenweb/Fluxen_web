@@ -23,7 +23,14 @@
   transition-delay: calc(var(--i) * 120ms + 200ms);
 }
 
-:global(.is-in) .strip {
+/* The digits live in CSS, so page text holds the price only, not thirty runs of 0–9. */
+.strip::before {
+  content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9';
+  white-space: pre;
+}
+
+:global(.is-in) .strip,
+:global(html:not(.js)) .strip {
   transform: translateY(calc(var(--n) * -1.15em));
 }
 

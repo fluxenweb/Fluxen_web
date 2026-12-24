@@ -49,6 +49,9 @@ const sectionsOnPage = {
   privacy: [],
 };
 
+/** Unknown addresses. Not in `routes`, so it stays out of the sitemap and llms.txt. */
+const notFound = (locale) => ({ base: '/404', page: 'notFound', locale, path: localize('/404', locale) });
+
 export function normalizePath(path) {
   const clean = (path || '/').replace(/\/index\.html$/, '').replace(/\/+$/, '');
   return clean || '/';
@@ -58,14 +61,15 @@ export function getRoute(path) {
   const clean = normalizePath(path);
   const found = routes.find((route) => route.path === clean);
   if (found) return found;
-  // Unknown path: the home page of the language its prefix names.
+  // Unknown path: the "not found" page in the language its prefix names.
   const locale = LOCALES.find((l) => l !== DEFAULT_LOCALE && clean.startsWith(`/${l}/`)) ?? DEFAULT_LOCALE;
-  return routes.find((route) => route.page === 'home' && route.locale === locale);
+  return notFound(locale);
 }
 
-/** The same page in another language. */
+/** The same page in another language (from "not found": that language's home page). */
 export function counterpart(route, locale) {
-  return routes.find((r) => r.base === route.base && r.locale === locale);
+  const base = route.page === 'notFound' ? '/' : route.base;
+  return routes.find((r) => r.base === base && r.locale === locale);
 }
 
 /** Link to a home-page section: an in-page anchor when this page has it, else via the home page. */

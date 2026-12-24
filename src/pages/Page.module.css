@@ -154,16 +154,6 @@
   letter-spacing: 0;
 }
 
-/* ─── Cards linking to service pages ─── */
-.offer {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  align-items: center;
-  min-height: clamp(120px, 10vw, 160px);
-  padding: 24px 0;
-}
-
 /* ─── FAQ ─── */
 .faq {
   border-bottom: 1px solid var(--line-strong);

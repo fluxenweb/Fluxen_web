@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- The intro loader plays once per visit: later loads of the home page hide it before first paint (src/components/Loader.jsx). -->
     <script>try{if(sessionStorage.getItem('fw-intro'))document.documentElement.dataset.intro='seen'}catch(e){}</script>
+    <!-- Reveal effects hide text only under html.js. If the app has not started within 3 s (slow or failed
+         script), the class goes away and the prerendered text shows (src/styles/animations.css, src/main.jsx). -->
+    <script>(function(c){c.add('js');window.fwRevealFallback=setTimeout(function(){c.remove('js')},3000)})(document.documentElement.classList)</script>
     <meta name="theme-color" content="#020308" />
     <!-- Template for every page: scripts/prerender.mjs sets lang, title, description, canonical,
          hreflang and social tags per page and language (src/routes.js, src/i18n). -->
@@ -26,11 +29,13 @@
     <meta name="twitter:title" content="Разработка сайтов на заказ | FluxenWeb" />
     <meta name="twitter:description" content="Разработка сайтов, интернет-магазинов, мобильных приложений и CRM на заказ в Узбекистане. От идеи и дизайна до запуска. Цены от 4 990 000 сум — обсудим проект." />
     <meta name="twitter:image" content="https://www.fluxenweb.org/og-image.png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
     <div id="root"></div>
-    <noscript>FluxenWeb needs JavaScript enabled to display this site.</noscript>
+    <noscript><p class="noscript">Форма заявки работает только с JavaScript. Напишите нам: <a href="mailto:info@fluxenweb.org">info@fluxenweb.org</a><br /><span lang="en">The contact form needs JavaScript. Email us instead: <a href="mailto:info@fluxenweb.org">info@fluxenweb.org</a></span></p></noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

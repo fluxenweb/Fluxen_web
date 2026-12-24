@@ -17,6 +17,7 @@ import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import PortfolioPage from './pages/PortfolioPage';
 import PrivacyPage from './pages/PrivacyPage';
+import NotFoundPage from './pages/NotFoundPage';
 import { useLocale } from './i18n/LocaleContext';
 import { useRoute } from './RouteContext';
 
@@ -29,6 +30,7 @@ const pages = {
   contact: ContactPage,
   portfolio: PortfolioPage,
   privacy: PrivacyPage,
+  notFound: NotFoundPage,
 };
 
 function Home({ ready }) {
@@ -66,7 +68,6 @@ export default function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-
 
   return (
     <>

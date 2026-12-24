@@ -363,6 +363,16 @@ const pages = {
     socials: 'Social',
     response: 'We reply within one business day',
   },
+  notFound: {
+    meta: {
+      title: 'Page not found | FluxenWeb',
+      description: 'There is no such page on the FluxenWeb site. Go to the home page, services, work or contact.',
+    },
+    kicker: 'Page not found',
+    title: ['Page', 'not found'],
+    lede: 'The address may have a typo, or the page has moved.',
+    linksTitle: 'Where to go',
+  },
 };
 
 export default pages;

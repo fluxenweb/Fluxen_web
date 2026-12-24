@@ -18,7 +18,7 @@ export default function LanguageSwitch({ className = '' }) {
           lang={code}
           className={`${styles.option} mono`}
           aria-current={locale === code ? 'true' : undefined}
-          aria-label={NAMES[code]}
+          aria-label={`${code.toUpperCase()} — ${NAMES[code]}`}
           onClick={(event) => {
             if (code === locale) return event.preventDefault();
             // Keep the reader's place: same section anchor on the other language's page.

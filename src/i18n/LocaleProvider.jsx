@@ -17,9 +17,10 @@ export default function LocaleProvider({ route = routes[0], children }) {
   useEffect(() => {
     // Keeps the tab title in step if this page is ever shown without its prerendered <head>.
     const meta = getMeta(t, route);
+    document.documentElement.lang = locale;
     document.title = meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
-  }, [t, route]);
+  }, [t, route, locale]);
 
   const value = useMemo(
     () => ({

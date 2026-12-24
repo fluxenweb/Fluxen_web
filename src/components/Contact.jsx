@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Loader2, RotateCcw } from 'lucide-react';
+import { ArrowUpRight, Check, CircleAlert, Copy, Loader2, RotateCcw } from 'lucide-react';
 import { site } from '../config/site';
 import { BRIEF_EVENT } from '../data/pricing';
 import Reveal from './Reveal';
@@ -14,6 +14,7 @@ const BUDGETS = ['s', 'm', 'l', 'xl', 'unsure'];
 const EMPTY = { name: '', email: '', company: '', type: '', budget: '', message: '', consent: false };
 const MIN_MESSAGE = 20;
 const MAX_MESSAGE = 1200;
+const SEND_TIMEOUT_MS = 15000;
 
 /** Returns error keys only; messages are looked up at render time so they follow the language. */
 function validate(values) {
@@ -33,13 +34,13 @@ function buildMailto(values, c) {
   const body = [
     `${c.mail.name}: ${values.name}`,
     `${c.mail.email}: ${values.email}`,
-    values.company && `${c.mail.company}: ${values.company}`,
+    values.company ? `${c.mail.company}: ${values.company}` : null,
     `${c.mail.type}: ${type}`,
-    values.budget && `${c.mail.budget}: ${c.budgets[values.budget]}`,
+    values.budget ? `${c.mail.budget}: ${c.budgets[values.budget]}` : null,
     '',
     values.message,
   ]
-    .filter((line) => line !== false && line !== '')
+    .filter((line) => line !== null)
     .join('\n');
   return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -123,11 +124,19 @@ export default function Contact() {
     shownAt.current = Date.now();
   }, []);
 
-  // A price row was chosen: pre-select that project type.
+  // A price row was chosen: pre-select that project type. After a sent request, that starts a new one.
   useEffect(() => {
     const onBrief = (event) => {
       const type = event.detail?.type;
-      if (!PROJECT_TYPES.includes(type)) return;
+      if (!PROJECT_TYPES.includes(type) || status === 'checking') return;
+      if (status === 'sent') {
+        setValues({ ...EMPTY, type });
+        setErrors({});
+        setAttempted(false);
+        setStatus('idle');
+        shownAt.current = Date.now();
+        return;
+      }
       setValues((prev) => ({ ...prev, type }));
       setErrors((prev) => {
         const next = { ...prev };
@@ -138,7 +147,7 @@ export default function Contact() {
     };
     window.addEventListener(BRIEF_EVENT, onBrief);
     return () => window.removeEventListener(BRIEF_EVENT, onBrief);
-  }, []);
+  }, [status]);
 
   const set = (key) => (value) => {
     const next = { ...values, [key]: value };
@@ -160,6 +169,8 @@ export default function Contact() {
     // api/lead.js delivers it to Telegram and email; if that fails, the visitor sends it from their mail app.
     setStatus('checking');
     let sent = false;
+    const abort = new AbortController();
+    const giveUp = setTimeout(() => abort.abort(), SEND_TIMEOUT_MS);
     try {
       const res = await fetch('/api/lead', {
         method: 'POST',
@@ -168,13 +179,16 @@ export default function Contact() {
           ...values,
           lang: locale,
           page: window.location.pathname,
-          website: trap,
+          trap,
           elapsed: Date.now() - shownAt.current,
         }),
+        signal: abort.signal,
       });
       sent = res.ok;
     } catch {
       sent = false;
+    } finally {
+      clearTimeout(giveUp);
     }
     setStatus(sent ? 'sent' : 'ready');
     requestAnimationFrame(() => resultRef.current?.focus());
@@ -273,13 +287,16 @@ export default function Contact() {
             </div>
           ) : status !== 'ready' ? (
             <form ref={formRef} className={`${styles.form} rise`} noValidate onSubmit={onSubmit}>
+              {/* Named so that browsers and password managers have nothing to autofill here. */}
               <div className={styles.trap} aria-hidden="true">
-                <label htmlFor="contact-website">Website</label>
+                <label htmlFor="contact-trap">Leave this empty</label>
                 <input
-                  id="contact-website"
+                  id="contact-trap"
                   type="text"
                   tabIndex={-1}
                   autoComplete="off"
+                  data-1p-ignore=""
+                  data-lpignore="true"
                   value={trap}
                   onChange={(e) => setTrap(e.target.value)}
                 />
@@ -414,7 +431,7 @@ export default function Contact() {
           ) : (
             <div ref={resultRef} className={styles.result} tabIndex={-1} aria-labelledby="result-title">
               <span className={`${styles.resultTag} mono`}>
-                <Check size={14} aria-hidden="true" /> {c.result.tag}
+                <CircleAlert size={14} aria-hidden="true" /> {c.result.tag}
               </span>
               <h3 id="result-title" className={styles.resultTitle}>
                 {c.result.title(values.name.trim().split(' ')[0])}

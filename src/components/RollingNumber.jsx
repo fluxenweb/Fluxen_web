@@ -13,11 +13,7 @@ export default function RollingNumber({ value, className = '' }) {
         if (target < 0) return <span key={i}>{char}</span>;
         return (
           <span key={i} className={styles.slot} aria-hidden="true">
-            <span className={styles.strip} style={{ '--n': target, '--i': i }}>
-              {DIGITS.split('').map((d) => (
-                <span key={d}>{d}</span>
-              ))}
-            </span>
+            <span className={styles.strip} style={{ '--n': target, '--i': i }} />
           </span>
         );
       })}

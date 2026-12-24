@@ -230,3 +230,8 @@
     transform: none;
   }
 }
+
+:global(html:not(.js)) .word {
+  opacity: 1;
+  transform: none;
+}

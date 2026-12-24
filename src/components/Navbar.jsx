@@ -17,7 +17,7 @@ const ids = navLinks;
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 /** Text that rolls up to a duplicate of itself on hover. */
-export function Roll({ children }) {
+function Roll({ children }) {
   return (
     <span className={styles.roll}>
       <span className={styles.rollA}>{children}</span>
