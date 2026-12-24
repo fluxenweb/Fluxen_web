@@ -22,8 +22,9 @@ function supportsWebGL() {
 }
 
 /**
- * Lazy-loads the Three.js scene so it never blocks first paint. Until it is
- * ready — or if WebGL is unavailable — a CSS/SVG stand-in holds the space.
+ * Lazy-loads the Three.js scene so it never blocks first paint. The space stays
+ * empty until the figure fades in; an SVG stand-in shows only when the figure
+ * never will (no WebGL, data saver, failed download).
  */
 export default function HeroArtifact({ onFrame }) {
   const mount = useRef(null);

@@ -60,6 +60,7 @@ export function parseLead(body) {
     message: clip(body.message, 1200),
     lang: body.lang === 'en' ? 'en' : 'ru',
     page: clip(body.page, 200),
+    source: clip(body.source, 200),
   };
   const valid =
     lead.name.length >= 2 &&
@@ -87,6 +88,7 @@ export function formatLead(lead) {
     lead.message,
     '',
     ...(lead.page ? [`Страница: ${lead.page}`] : []),
+    ...(lead.source ? [`Источник: ${lead.source}`] : []),
     'Согласие на обработку данных: да',
   ].join('\n');
 }

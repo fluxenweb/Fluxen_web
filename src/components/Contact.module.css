@@ -142,7 +142,7 @@
 }
 
 .optional {
-  color: #5f625c;
+  color: var(--muted);
 }
 
 .input {
@@ -158,7 +158,8 @@
 }
 
 .input::placeholder {
-  color: #5f625c;
+  color: var(--muted);
+  opacity: 1; /* Firefox dims placeholders */
 }
 
 .input:hover {
