@@ -61,7 +61,7 @@ const LETTERS = [
   'M3 37 V3 L56 37 V3',
 ];
 
-export const LETTER_ADVANCE = 72;
+const LETTER_ADVANCE = 72;
 
 export function LogoType({ className = '', letterClassName, strokeWidth = 5.4 }) {
   return (

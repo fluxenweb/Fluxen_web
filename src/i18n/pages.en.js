@@ -240,18 +240,21 @@ const pages = {
     items: {
       ikrom: {
         name: 'IKROM SHASHLIK',
+        short: 'A grill house website: searchable menu, cart and table booking.',
         client: 'IKROM SHASHLIK, a grill house making shashlik since 1993 and open around the clock.',
         built: 'A website in Uzbek and Russian: a menu with categories and search, a cart for orders, table booking, the restaurant’s story and contacts.',
         alt: 'Hero of the IKROM SHASHLIK website',
       },
       lumaSite: {
         name: 'Luma Kids — website',
+        short: 'A garment workshop’s site for wholesale buyers: model catalogue and batch requests.',
         client: 'Luma Kids, a garment workshop in Uzbekistan making knitwear for children aged 2–12 for shops, brands and wholesale partners.',
         built: 'A website for wholesale buyers: a model catalogue, batch requests straight from the site, wholesale terms and a look at production. The site is connected to the workshop’s CRM.',
         alt: 'Hero of the Luma Kids website: “Children’s clothing wholesale”',
       },
       lumaCrm: {
         name: 'Luma Kids — CRM',
+        short: 'The same workshop’s internal system, connected to the website.',
         client: 'The same Luma Kids workshop.',
         built: 'The workshop’s internal CRM. It is connected to the website: data flows between the CRM and the site in both directions.',
         access: 'Private system for staff',
@@ -299,7 +302,7 @@ const pages = {
         id: 'data',
         title: 'What we receive',
         list: [
-          'Your name and email — required so we can reply.',
+          'Your name and at least one contact — phone, Telegram or email — required so we can reply.',
           'Company, project type and budget — if you add them.',
           'The project description you write in the form.',
           'The address of the page the request was sent from.',
@@ -343,7 +346,7 @@ const pages = {
     },
     updated: {
       title: 'Updated',
-      text: '5 December 2026. If these rules change, we’ll update this page.',
+      text: '24 December 2026. If these rules change, we’ll update this page.',
     },
   },
   contact: {
@@ -362,6 +365,16 @@ const pages = {
     phone: 'Phone',
     socials: 'Social',
     response: 'We reply within one business day',
+  },
+  notFound: {
+    meta: {
+      title: 'Page not found | FluxenWeb',
+      description: 'There is no such page on the FluxenWeb site. Go to the home page, services, work or contact.',
+    },
+    kicker: 'Page not found',
+    title: ['Page', 'not found'],
+    lede: 'The address may have a typo, or the page has moved.',
+    linksTitle: 'Where to go',
   },
 };
 

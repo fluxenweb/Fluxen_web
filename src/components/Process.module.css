@@ -258,3 +258,7 @@
     transform: none !important;
   }
 }
+
+:global(html:not(.js)) .stage {
+  opacity: 1;
+}

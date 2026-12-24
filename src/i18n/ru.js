@@ -183,6 +183,7 @@ const ru = {
     worksWithValue: 'Стартапами и компаниями по всему миру, удалённо',
     labels: {
       name: 'Имя',
+      reach: 'Телефон или Telegram',
       email: 'Email',
       company: 'Компания',
       type: 'Тип проекта',
@@ -190,6 +191,9 @@ const ru = {
       message: 'Описание проекта',
     },
     optional: ' (необязательно)',
+    contactLegend: 'Куда ответить? Достаточно одного контакта.',
+    reachPlaceholder: '+998 … или @username',
+    or: ' или ',
     placeholder: 'Что вы создаёте, для кого и когда хотите запуститься?',
     types: {
       website: 'Сайт',
@@ -203,7 +207,8 @@ const ru = {
     budgets: { s: 'До 5 млн сум', m: '5–10 млн сум', l: '10–20 млн сум', xl: 'От 20 млн сум', unsure: 'Пока не знаю' },
     errors: {
       name: 'Укажите имя (минимум 2 символа).',
-      emailEmpty: 'Укажите email, чтобы мы могли ответить.',
+      reachEmpty: 'Оставьте телефон, Telegram или email, чтобы мы могли ответить.',
+      reachBad: 'Проверьте номер или имя в Telegram, например: +998 90 123 45 67 или @username.',
       emailBad: 'Похоже, в адресе опечатка. Проверьте, например: name@company.com.',
       type: 'Выберите тип проекта.',
       message: (min, len) => `Расскажите чуть подробнее — минимум ${min} символов (сейчас ${len}).`,
@@ -242,6 +247,7 @@ const ru = {
     mail: {
       subject: (type, company) => `Бриф проекта — ${type}${company ? ` для ${company}` : ''}`,
       name: 'Имя',
+      reach: 'Телефон или Telegram',
       email: 'Email',
       company: 'Компания',
       type: 'Тип проекта',

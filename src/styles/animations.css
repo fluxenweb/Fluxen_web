@@ -57,16 +57,16 @@
   transform: none;
 }
 
-/* Clip-path wipe for media */
-.wipe {
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 1.3s var(--ease-in-out);
-  transition-delay: var(--delay, 0ms);
+/* No JavaScript, or it failed to start in time (index.html): show everything as is. */
+html:not(.js) .line__inner,
+html:not(.js) .rise,
+html:not(.js) .rule {
+  opacity: 1;
+  transform: none;
 }
 
-.is-in .wipe,
-.wipe.is-in {
-  clip-path: inset(0 0 0 0);
+html:not(.js) [data-intro-loader] {
+  display: none;
 }
 
 @keyframes blink {
@@ -88,11 +88,9 @@
 @media (prefers-reduced-motion: reduce) {
   .line__inner,
   .rise,
-  .rule,
-  .wipe {
+  .rule {
     transform: none !important;
     opacity: 1 !important;
-    clip-path: none !important;
     transition: none !important;
   }
 

@@ -71,12 +71,26 @@ function withMeta(html, { title, description }, route) {
 for (const route of routes) {
   const { html, meta, schema } = render(route.path);
   const page = withMeta(template, meta, route)
-    .replace('</head>', `  ${schema}\n  </head>`)
-    .replace(marker, `<div id="root">${html}</div>`);
+    // Functions, so a "$" in the copy is not read as a replacement pattern.
+    .replace('</head>', () => `  ${schema}\n  </head>`)
+    .replace(marker, () => `<div id="root">${html}</div>`);
   const dir = route.path === '/' ? dist : `${dist}${route.path}`;
   await mkdir(dir, { recursive: true });
   await writeFile(`${dir}/index.html`, page);
   console.log(`prerender: ${route.path.padEnd(28)} ${(html.length / 1024).toFixed(1)} kB  ${meta.title}`);
+}
+
+// Unknown addresses: Vercel serves dist/404.html with status 404. It has no address of its own,
+// so no canonical, hreflang, og:url or JSON-LD, and it stays out of search.
+{
+  const { html, meta, route } = render('/404');
+  const page = withMeta(template, meta, route)
+    .replace(/\n\s*<link rel="(?:canonical|alternate)"[^>]*>/g, '')
+    .replace(/\n\s*<meta property="og:url"[^>]*>/, '')
+    .replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>')
+    .replace(marker, () => `<div id="root">${html}</div>`);
+  await writeFile(`${dist}/404.html`, page);
+  console.log('prerender: /404.html');
 }
 
 await writeFile(`${dist}/llms.txt`, llmsTxt());

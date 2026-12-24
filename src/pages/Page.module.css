@@ -72,6 +72,8 @@
 
 .blockTitle {
   grid-column: 1 / span 4;
+  /* Room below the header when a link lands here (/portfolio#project-…) */
+  scroll-margin-top: 56px;
   font-size: clamp(26px, 3vw, 46px);
   font-weight: 600;
   line-height: 1;
@@ -152,16 +154,6 @@
   font-size: 15px;
   font-weight: 400;
   letter-spacing: 0;
-}
-
-/* ─── Cards linking to service pages ─── */
-.offer {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  align-items: center;
-  min-height: clamp(120px, 10vw, 160px);
-  padding: 24px 0;
 }
 
 /* ─── FAQ ─── */

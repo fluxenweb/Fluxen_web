@@ -5,7 +5,6 @@
   --fg: #f2f3ff;
   --accent: #5b5cff;
   --accent-bright: #8f90ff;
-  --accent-deep: #2a2fb8;
   --on-accent: #ffffff;
   --silver: #b5becd;
   --surface: #0b0d18;
@@ -25,7 +24,6 @@
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
-  --dur: 0.9s;
 
   --scrollbar-comp: 0px;
 
@@ -159,6 +157,17 @@ html[data-intro='seen'] [data-intro-loader] {
   padding-inline: var(--gutter);
 }
 
+.noscript {
+  position: relative;
+  z-index: 1;
+  padding: 24px var(--gutter);
+  border-top: 1px solid var(--line);
+}
+
+.noscript a {
+  text-decoration: underline;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -171,10 +180,6 @@ html[data-intro='seen'] [data-intro-loader] {
   line-height: 1.4;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-.muted {
-  color: var(--muted);
 }
 
 .accent {
@@ -258,6 +263,13 @@ main,
 footer {
   position: relative;
   z-index: 1;
+}
+
+/* Keep focused links clear of the bottom bar (MobileCta) */
+@media (max-width: 960px) {
+  html {
+    scroll-padding-bottom: 88px;
+  }
 }
 
 @media (max-width: 760px) {
