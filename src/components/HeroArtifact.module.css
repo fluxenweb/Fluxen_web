@@ -10,7 +10,8 @@
   transition: opacity 1.2s var(--ease-out);
 }
 
-.canvas {
+.canvas,
+.fallback {
   opacity: 0;
 }
 
@@ -24,10 +25,7 @@
   height: auto;
 }
 
-.artifact[data-status='ready'] .canvas {
+.artifact[data-status='ready'] .canvas,
+.artifact[data-status='fallback'] .fallback {
   opacity: 1;
-}
-
-.artifact[data-status='ready'] .fallback {
-  opacity: 0;
 }

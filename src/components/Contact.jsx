@@ -6,6 +6,7 @@ import Reveal from './Reveal';
 import Lines from './Lines';
 import { useLocale } from '../i18n/LocaleContext';
 import { useLocalHref } from '../RouteContext';
+import { getSource } from '../utils/source';
 import styles from './Contact.module.css';
 
 // Stored as stable ids so a language switch mid-form keeps the selection.
@@ -192,6 +193,7 @@ export default function Contact() {
           ...values,
           lang: locale,
           page: window.location.pathname,
+          source: getSource(),
           trap,
           elapsed: Date.now() - shownAt.current,
         }),

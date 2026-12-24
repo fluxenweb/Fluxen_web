@@ -305,9 +305,9 @@ const pages = {
           'Your name and at least one contact — phone, Telegram or email — required so we can reply.',
           'Company, project type and budget — if you add them.',
           'The project description you write in the form.',
-          'The address of the page the request was sent from.',
+          'The address of the page the request was sent from, and what brought you to the site: another site or an ad label in the link.',
         ],
-        note: 'The site uses no advertising or analytics cookies or trackers. The site’s host (Vercel) keeps technical request data, such as IP address and time, in its service logs.',
+        note: 'The site sets no advertising or analytics cookies. Vercel Web Analytics counts visits anonymously: page, where you came from, country and city, device and browser. The site’s host (Vercel) keeps technical request data, such as IP address and time, in its service logs.',
       },
       {
         id: 'purpose',

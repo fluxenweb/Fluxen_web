@@ -23,16 +23,16 @@ export const llmsTxt = () => buildLlmsTxt(dictionaries);
  */
 export function render(path) {
   const route = getRoute(path);
+  const t = dictionaries[route.locale];
   const html = renderToString(
     <StrictMode>
       <RouteContext.Provider value={route}>
-        <LocaleProvider route={route}>
+        <LocaleProvider route={route} t={t}>
           <App />
         </LocaleProvider>
       </RouteContext.Provider>
     </StrictMode>,
   );
-  const t = dictionaries[route.locale];
   return {
     route,
     html,

@@ -1,18 +1,14 @@
 import { useEffect, useMemo } from 'react';
 import { LocaleContext } from './LocaleContext';
-import en from './en';
-import ru from './ru';
 import { counterpart, getMeta, routes } from '../routes';
-
-const dictionaries = { en, ru };
 
 /**
  * The page's language comes from its URL (route.locale): /services is Russian,
  * /en/services English. Switching language opens the same page in the other one.
+ * `t` is that language's dictionary (en.js or ru.js); the browser loads only this one.
  */
-export default function LocaleProvider({ route = routes[0], children }) {
+export default function LocaleProvider({ route = routes[0], t, children }) {
   const { locale } = route;
-  const t = dictionaries[locale];
 
   useEffect(() => {
     // Keeps the tab title in step if this page is ever shown without its prerendered <head>.

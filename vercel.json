@@ -10,6 +10,7 @@
     {
       "source": "/(.*)",
       "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'sha256-/+2jQ4kpNqSMNX5hCp8srYWDsqjLDh0SC+NSL9iHpGA=' 'sha256-4GooHFtlOAr4DEKMRMdj3z0hzT/8N73MNh1ryQwlV9E=' 'sha256-c8jFACcp7aC/kl5F73u8SoW30LTdH+lrpBp0IpSz97I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "X-Frame-Options", "value": "DENY" },
