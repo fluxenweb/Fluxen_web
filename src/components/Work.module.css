@@ -1,0 +1,151 @@
+.section {
+  padding-top: var(--section-pad);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: end;
+  margin-bottom: clamp(40px, 5vw, 80px);
+}
+
+.heading {
+  grid-column: 1 / span 8;
+}
+
+.lede {
+  grid-column: 9 / span 4;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.45;
+}
+
+/* The first project leads; the rest sit in pairs (Luma's site next to the CRM behind it). */
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 6vw, 96px) var(--col-gap);
+}
+
+.item {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.item:first-child {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: end;
+}
+
+.item:first-child .shot {
+  grid-column: 1 / span 8;
+}
+
+.item:first-child .info {
+  grid-column: 9 / span 4;
+}
+
+.shot {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 680;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.item:hover .shot img {
+  transform: scale(1.02);
+}
+
+.info {
+  display: grid;
+  gap: 10px;
+}
+
+.name {
+  font-size: clamp(24px, 2.4vw, 38px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.3s;
+}
+
+.link svg {
+  flex: none;
+  transition: transform 0.5s var(--ease-out);
+}
+
+/* The whole project is the click target */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 6px;
+}
+
+.item:hover .link {
+  color: var(--accent-bright);
+}
+
+.item:hover .link svg {
+  transform: rotate(45deg);
+}
+
+.text {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1024px) {
+  .heading,
+  .lede {
+    grid-column: 1 / -1;
+  }
+
+  .lede {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .item:first-child .shot,
+  .item:first-child .info {
+    grid-column: 1 / -1;
+  }
+
+  .item {
+    gap: 16px;
+  }
+}

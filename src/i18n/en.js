@@ -176,6 +176,7 @@ const en = {
     worksWithValue: 'Startups and companies worldwide, remotely',
     labels: {
       name: 'Name',
+      reach: 'Phone or Telegram',
       email: 'Email',
       company: 'Company',
       type: 'Project type',
@@ -183,6 +184,9 @@ const en = {
       message: 'Project description',
     },
     optional: ' (optional)',
+    contactLegend: 'Where should we reply? One contact is enough.',
+    reachPlaceholder: '+998 … or @username',
+    or: ' or ',
     placeholder: 'What are you building, who is it for, and when would you like to launch?',
     types: {
       website: 'Website',
@@ -196,7 +200,8 @@ const en = {
     budgets: { s: 'Under 5M UZS', m: '5–10M UZS', l: '10–20M UZS', xl: '20M+ UZS', unsure: 'Not sure yet' },
     errors: {
       name: 'Enter your name (at least 2 characters).',
-      emailEmpty: 'Enter your email address so we can reply.',
+      reachEmpty: 'Leave a phone number, Telegram or email so we can reply.',
+      reachBad: 'Check the number or Telegram username, e.g. +998 90 123 45 67 or @username.',
       emailBad: 'This email address looks incomplete. Check for a typo, e.g. name@company.com.',
       type: 'Choose the type of project.',
       message: (min, len) => `Tell us a little more — at least ${min} characters (${len} so far).`,
@@ -235,6 +240,7 @@ const en = {
     mail: {
       subject: (type, company) => `Project brief — ${type}${company ? ` for ${company}` : ''}`,
       name: 'Name',
+      reach: 'Phone or Telegram',
       email: 'Email',
       company: 'Company',
       type: 'Project type',

@@ -38,16 +38,19 @@ export const routes = LOCALES.flatMap((locale) =>
 
 /** Home-page sections each page also shows, so menu anchors can stay on the page. */
 const sectionsOnPage = {
-  home: ['pricing', 'services', 'studio', 'contact'],
+  home: ['work', 'pricing', 'services', 'studio', 'contact'],
   services: ['services', 'contact'],
   service: ['contact'],
   pricing: ['pricing', 'contact'],
   faq: ['contact'],
-  portfolio: ['contact'],
+  portfolio: ['work', 'contact'],
   about: ['studio', 'contact'],
   contact: ['contact'],
   privacy: [],
 };
+
+/** Sections with a fuller page: from elsewhere the menu opens that page, not the home page. */
+const sectionPages = { work: '/portfolio' };
 
 /** Unknown addresses. Not in `routes`, so it stays out of the sitemap and llms.txt. */
 const notFound = (locale) => ({ base: '/404', page: 'notFound', locale, path: localize('/404', locale) });
@@ -72,9 +75,11 @@ export function counterpart(route, locale) {
   return routes.find((r) => r.base === base && r.locale === locale);
 }
 
-/** Link to a home-page section: an in-page anchor when this page has it, else via the home page. */
+/** Link to a section: an in-page anchor when this page has it, else its own page or the home page. */
 export function sectionHref(route, id) {
-  return sectionsOnPage[route.page]?.includes(id) ? `#${id}` : `${localize('/', route.locale)}#${id}`;
+  if (sectionsOnPage[route.page]?.includes(id)) return `#${id}`;
+  if (sectionPages[id]) return localize(sectionPages[id], route.locale);
+  return `${localize('/', route.locale)}#${id}`;
 }
 
 /** Title and description of a page in the given dictionary. */

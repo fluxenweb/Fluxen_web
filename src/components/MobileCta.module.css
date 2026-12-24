@@ -1,0 +1,54 @@
+.bar {
+  display: none;
+}
+
+/* Same breakpoint as the header menu button (Navbar.module.css) */
+@media (max-width: 960px) {
+  .bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 10px var(--gutter) max(10px, env(safe-area-inset-bottom));
+    background: rgba(2, 3, 8, 0.86);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    transform: translateY(100%);
+    visibility: hidden;
+    transition:
+      transform 0.5s var(--ease-out),
+      visibility 0s linear 0.5s;
+  }
+
+  .bar[data-shown] {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform 0.5s var(--ease-out),
+      visibility 0s;
+  }
+}
+
+.cta,
+.telegram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+}
+
+.cta {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.telegram {
+  width: 52px;
+  border: 1px solid var(--line-strong);
+}

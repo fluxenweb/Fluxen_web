@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Work from './components/Work';
 import Pricing from './components/Pricing';
 import Services from './components/Services';
 import Manifesto from './components/Manifesto';
@@ -9,6 +10,7 @@ import Process from './components/Process';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import MobileCta from './components/MobileCta';
 import ServicesPage from './pages/ServicesPage';
 import ServicePage from './pages/ServicePage';
 import PricingPage from './pages/PricingPage';
@@ -37,6 +39,7 @@ function Home({ ready }) {
   return (
     <>
       <Hero ready={ready} />
+      <Work />
       <Pricing />
       <Services />
       <div id="studio">
@@ -89,6 +92,7 @@ export default function App() {
         {isHome ? <Home ready={ready} /> : <Page />}
       </main>
       <Footer />
+      <MobileCta />
     </>
   );
 }

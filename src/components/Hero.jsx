@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import HeroArtifact from './HeroArtifact';
 import NextWord from './NextWord';
 import Lines from './Lines';
 import { useLocale } from '../i18n/LocaleContext';
 import { subscribe } from '../hooks/scrollLoop';
 import styles from './Hero.module.css';
+import buttons from './Pricing.module.css';
 
 const pad = (n, len = 4) => String(Math.max(0, Math.round(n))).padStart(len, '0');
 const deg = (rad) => (((rad * 180) / Math.PI) % 360 + 360) % 360;
@@ -58,7 +59,7 @@ export default function Hero({ ready }) {
               RX <span ref={rotX}>000.0</span>° &nbsp;RY <span ref={rotY}>000.0</span>°
             </span>
           </span>
-          <span className={`${styles.frameLabel} ${styles.bl} mono`}>
+          <span className={`${styles.frameLabel} ${styles.tr} mono`}>
             {h.flux}
             <span className={styles.fluxTrack}>
               <span ref={fluxBar} className={styles.fluxBar} />
@@ -105,14 +106,20 @@ export default function Hero({ ready }) {
         <p className={`${styles.intro} rise`} style={{ '--i': 7 }}>
           {h.intro}
         </p>
-        <p className={`${styles.status} rise mono`} style={{ '--i': 8 }}>
+        <div className={`${styles.cta} rise`} style={{ '--i': 8 }}>
+          <a href="#contact" className={buttons.cta}>
+            {t.nav.cta}
+            <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" />
+          </a>
+        </div>
+        <p className={`${styles.status} rise mono`} style={{ '--i': 9 }}>
           <span className={styles.dot} aria-hidden="true" />
           <span>
             <span className={styles.statusKey}>{h.statusKey}</span>
             {t.availability}
           </span>
         </p>
-        <a href="#pricing" className={`${styles.scroll} rise mono`} style={{ '--i': 9 }} aria-label={h.scroll}>
+        <a href="#work" className={`${styles.scroll} rise mono`} style={{ '--i': 10 }} aria-label={h.scroll}>
           <span className={styles.scrollTrack} aria-hidden="true">
             <span className={styles.scrollThumb} />
           </span>

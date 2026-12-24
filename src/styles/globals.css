@@ -265,6 +265,13 @@ footer {
   z-index: 1;
 }
 
+/* Keep focused links clear of the bottom bar (MobileCta) */
+@media (max-width: 960px) {
+  html {
+    scroll-padding-bottom: 88px;
+  }
+}
+
 @media (max-width: 760px) {
   :root {
     --nav-h: 64px;

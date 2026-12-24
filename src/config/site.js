@@ -33,7 +33,7 @@ export const site = {
 };
 
 // Section ids; labels are translated in src/i18n.
-export const navLinks = ['pricing', 'services', 'studio', 'contact'];
+export const navLinks = ['work', 'pricing', 'services', 'studio', 'contact'];
 
 // Footer index: the same labels, linking to the inner pages (src/routes.js).
 export const footerLinks = [

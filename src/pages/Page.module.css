@@ -72,6 +72,8 @@
 
 .blockTitle {
   grid-column: 1 / span 4;
+  /* Room below the header when a link lands here (/portfolio#project-…) */
+  scroll-margin-top: 56px;
   font-size: clamp(26px, 3vw, 46px);
   font-weight: 600;
   line-height: 1;

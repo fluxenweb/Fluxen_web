@@ -4,6 +4,7 @@
   z-index: 80;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  overflow-y: auto;
   background:
     linear-gradient(90deg, rgba(244, 245, 240, 0.04) 1px, transparent 1px) var(--gutter) 0 / calc((100% - var(--gutter) * 2) / 2) 100%,
     var(--bg);
@@ -106,7 +107,7 @@
 }
 
 .label {
-  font-size: clamp(3rem, 15vw, 6rem);
+  font-size: clamp(2.25rem, min(15vw, 7.5svh), 6rem);
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.045em;

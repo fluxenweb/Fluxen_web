@@ -34,6 +34,13 @@ const recent = new Map(); // best effort: per warm instance only
 
 const clip = (value, max) => String(value ?? '').trim().slice(0, max);
 
+/** A phone number or a Telegram username or link. A +998 number must be complete. Same rule in Contact.jsx. */
+function isReach(value) {
+  const digits = value.replace(/\D/g, '');
+  if (/^\+\s*998/.test(value)) return digits.length >= 12;
+  return digits.length >= 9 || /[a-z]\w{3,}/i.test(value);
+}
+
 function tooMany(ip) {
   const now = Date.now();
   const hits = (recent.get(ip) || []).filter((at) => now - at < WINDOW_MS);
@@ -45,6 +52,7 @@ function tooMany(ip) {
 export function parseLead(body) {
   const lead = {
     name: clip(body.name, 100),
+    reach: clip(body.reach, 100),
     email: clip(body.email, 200),
     company: clip(body.company, 150),
     type: clip(body.type, 20),
@@ -55,7 +63,9 @@ export function parseLead(body) {
   };
   const valid =
     lead.name.length >= 2 &&
-    EMAIL.test(lead.email) &&
+    Boolean(lead.reach || lead.email) && // one contact is enough
+    (!lead.reach || isReach(lead.reach)) &&
+    (!lead.email || EMAIL.test(lead.email)) &&
     Object.hasOwn(TYPES, lead.type) &&
     (!lead.budget || Object.hasOwn(BUDGETS, lead.budget)) &&
     lead.message.length >= 20 &&
@@ -68,7 +78,8 @@ export function formatLead(lead) {
     `Новая заявка с сайта (${lead.lang.toUpperCase()})`,
     '',
     `Имя: ${lead.name}`,
-    `Email: ${lead.email}`,
+    ...(lead.reach ? [`Телефон или Telegram: ${lead.reach}`] : []),
+    ...(lead.email ? [`Email: ${lead.email}`] : []),
     ...(lead.company ? [`Компания: ${lead.company}`] : []),
     `Тип проекта: ${TYPES[lead.type]}`,
     ...(lead.budget ? [`Бюджет: ${BUDGETS[lead.budget]}`] : []),

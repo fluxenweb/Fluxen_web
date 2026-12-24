@@ -196,7 +196,19 @@ button:hover .rollB {
   transform-origin: right;
 }
 
-@media (max-width: 860px) {
+/* Five links next to the language switch: drop the numbers before the words get tight */
+@media (max-width: 1100px) {
+  .index {
+    display: none;
+  }
+
+  .list {
+    gap: 22px;
+  }
+}
+
+/* Below this the header button moves to the bottom bar (MobileCta) */
+@media (max-width: 960px) {
   .primary,
   .cta {
     display: none;

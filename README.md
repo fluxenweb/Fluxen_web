@@ -15,7 +15,7 @@ npm run lint
 - **Email, Telegram and social links:** `src/config/site.js`
 - **Prices:** `src/data/pricing.js` (amounts in sum); titles and descriptions are in the i18n files
 - **All text, in English and Russian:** `src/i18n/en.js` and `ru.js`; inner pages in `pages.en.js` and `pages.ru.js` (same keys in both languages)
-- **Pages:** `src/routes.js`; **portfolio:** `src/data/projects.js`
+- **Pages:** `src/routes.js`; **portfolio:** `src/data/projects.js` (shown on the home page and `/portfolio`)
 - **Services list:** `src/data/services.js`
 
 ## Languages
