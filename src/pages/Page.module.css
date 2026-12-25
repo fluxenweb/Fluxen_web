@@ -195,6 +195,32 @@
   line-height: 1.55;
 }
 
+/* Questions on a service page: question above its answer */
+.questions {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.questions > li {
+  display: grid;
+  gap: 12px;
+  padding: clamp(20px, 2vw, 28px) 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.questions h3 {
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.questions p {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.55;
+}
+
 /* ─── Text links with an arrow ─── */
 .more {
   justify-self: start;
@@ -212,6 +238,11 @@
 .more:hover {
   color: var(--accent-bright);
   background-size: 100% 1px;
+}
+
+/* A link right under a table */
+.facts + .more {
+  margin-top: 16px;
 }
 
 .related {

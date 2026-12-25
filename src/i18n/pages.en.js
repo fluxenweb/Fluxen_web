@@ -14,6 +14,7 @@ const pages = {
     timeline: 'Timeline',
     format: 'Format',
     formatValue: 'Remote, worldwide',
+    formatNote: 'The studio is based in Samarkand. You can order from Tashkent, any other city in Uzbekistan or abroad.',
     discuss: 'Discuss a project',
     telegram: 'Message us on Telegram',
     more: 'Learn more',
@@ -35,48 +36,85 @@ const pages = {
   service: {
     forWhom: 'Who it’s for',
     includes: 'What’s included',
+    examples: 'From our portfolio',
+    questions: 'Questions about this service',
     links: {
       pricing: 'All prices and what drives them',
       faq: 'Frequently asked questions',
       services: 'Other services',
+      portfolio: 'All work',
     },
     items: {
       corporate: {
         meta: {
-          title: 'Corporate Website Development | FluxenWeb',
+          title: 'Business Website Development | FluxenWeb',
           description:
-            'A corporate website from structure and design to development and launch: fast, polished and built to earn trust. From 4,990,000 UZS. Tell us about your project.',
+            'Website development for businesses in Samarkand, Tashkent, across Uzbekistan and abroad. Design, build and launch in 1–4 weeks. From 4,990,000 UZS.',
         },
         name: 'Corporate website',
-        title: ['Corporate', 'website', 'development'],
-        lede: 'A fast, polished site that builds trust and brings in new clients.',
+        title: ['Business', 'website', 'development'],
+        lede: 'We build corporate websites for companies in Uzbekistan and abroad: we plan the structure, design the pages, develop and launch. The site loads fast, works well on a phone and earns new clients’ trust.',
         forWhom: [
-          'Companies that need a real website, not just a social media page',
+          'Companies that need a website of their own, not just a social media page',
           'Businesses whose old site is outdated, slow or not bringing in clients',
           'Teams entering a new market that want to look serious',
         ],
         includes: [
-          'Sitemap and content plan',
+          'Site structure and content plan: which pages you need and what they cover',
           'Custom design and visual concept',
           'Responsive layout for phones, tablets and desktops',
-          'CMS integration so you can update the site yourself',
+          'CMS integration so you can change texts and photos yourself',
           'Performance optimisation and accessibility checks',
-          'Launch and support after release',
+          'Launch and support: a month of free bug fixes and a 6-month warranty on serious bugs',
         ],
         timeline: '1–4 weeks',
+        priceTitle: 'How much a business website costs',
+        priceFactors: [
+          ['Pages', 'More sections and languages mean more design and development.'],
+          ['Features', 'A request form is simpler than a catalogue, online booking, a calculator or user accounts.'],
+          ['Integrations', 'Connecting a CRM, messengers, payments and other services.'],
+          ['Texts and photos', 'Ready materials speed things up. If they need preparing, we include that in the price.'],
+        ],
+        examples: [
+          { id: 'lumaSite', text: 'A garment workshop’s website for wholesale buyers: model catalogue, wholesale terms, a look at production and batch requests.' },
+          { id: 'ikrom', text: 'A grill house website in Uzbek and Russian: searchable menu, cart, table booking, the restaurant’s story and contacts.' },
+        ],
+        questions: [
+          {
+            q: 'How is a corporate website different from a landing page?',
+            a: 'A landing page is a single page for a single offer, such as an ad campaign for one product. A corporate website covers the whole company: services, prices, work and contacts, with a page for each topic. That makes it easier to find through different searches. We build both.',
+          },
+          {
+            q: 'What do you need to start?',
+            a: 'A short brief: what the company does, who the site is for, your deadline and budget. We give you a price within one business day. Then we sign a contract, you make a 10–20% prepayment and pay the rest after delivery.',
+          },
+          {
+            q: 'Can I update the site myself?',
+            a: 'Yes. We connect a CMS, a content management system, so you can change texts and photos without a developer.',
+          },
+          {
+            q: 'Do you do search promotion (SEO)?',
+            a: 'Yes, at extra cost. Promotion is not part of the website price; we quote it separately.',
+          },
+          {
+            q: 'I need a cart and online payments. Is this the right service?',
+            a: 'To sell products, it’s better to start with an online store: a catalogue, cart, online payments and order management are already part of it.',
+            link: { href: '/services/online-store', label: 'Online store development' },
+          },
+        ],
       },
       ecommerce: {
         meta: {
           title: 'Online Store Development | FluxenWeb',
           description:
-            'An online store with a clear catalogue, secure payments and simple order management. Design, development and launch. From 7,990,000 UZS. Let’s talk.',
+            'Online stores for businesses in Samarkand, Tashkent and across Uzbekistan: catalogue, cart, payments through Click, Payme and Uzum. From 7,990,000 UZS.',
         },
         name: 'Online store',
         title: ['Online', 'store', 'development'],
-        lede: 'A clear catalogue, secure payments and simple order management.',
+        lede: 'We build complete online stores for businesses in Uzbekistan: a clear catalogue, cart, online payments through Click, Payme and Uzum, and simple order management.',
         forWhom: [
-          'Shops that want to sell online, not only through social media',
-          'Brands that want their own store instead of a marketplace',
+          'Shops that want to sell through a website, not only on social media',
+          'Brands that want their own store, not just a spot on a marketplace',
           'Businesses that have outgrown an off-the-shelf store template',
         ],
         includes: [
@@ -84,22 +122,52 @@ const pages = {
           'Catalogue, cart and checkout',
           'Online payments: Click, Payme, Uzum, Rahmat and others on request',
           'Product and order management',
-          'Checkout optimisation',
-          'Launch and support after release',
+          'Checkout optimisation: fewer steps from cart to payment',
+          'Launch and support: a month of free bug fixes and a 6-month warranty on serious bugs',
         ],
         timeline: '3–8 weeks',
+        priceTitle: 'How much an online store costs',
+        priceFactors: [
+          ['Catalogue', 'How many categories, filters and product options: sizes, colours, bundles.'],
+          ['Payment and delivery', 'How many payment systems to connect and how delivery is calculated.'],
+          ['Integrations', 'Links to a CRM, stock, messengers and other systems.'],
+          ['Design', 'How complex the product pages, motion and visual style are.'],
+          ['Products', 'Whether photos and descriptions are ready or need to be prepared.'],
+        ],
+        examples: [
+          { id: 'ikrom', text: 'A grill house website with online ordering: a menu with categories and search, a cart and table booking.' },
+          { id: 'lumaSite', text: 'A garment workshop’s catalogue for wholesale buyers: models and batch requests straight from the site.' },
+        ],
+        questions: [
+          {
+            q: 'Which payment methods can you connect?',
+            a: 'Click, Payme, Uzum, Rahmat and other systems on request. We connect payments to the site; your company signs the contract with the payment system, because the money for orders goes to you.',
+          },
+          {
+            q: 'Which is better: my own online store or a marketplace?',
+            a: 'A marketplace already has buyers, but it also has its own rules and fees, and competitors’ products sit next to yours. In your own store you decide how the catalogue looks and how checkout works. You can combine the two.',
+          },
+          {
+            q: 'Can I add products and change prices myself?',
+            a: 'Yes. Product and order management is part of the work: you add products, change prices and process orders yourself.',
+          },
+          {
+            q: 'What should I prepare?',
+            a: 'A product list with prices, photos, descriptions, and delivery and payment terms. You can start without all of it: structure and design can go in parallel.',
+          },
+        ],
       },
       mobile: {
         meta: {
           title: 'Mobile App Development for iOS & Android | FluxenWeb',
           description:
-            'Mobile apps for iOS and Android with well-thought-out features and UX, from first idea and design to store release. From 12,999,000 UZS. Tell us about your app.',
+            'Custom mobile app development for iOS and Android: design, build and store release. From 12,999,000 UZS, ready in 4–10 weeks. Tell us about your app idea.',
         },
         name: 'Mobile app',
         title: ['Mobile app', 'development'],
-        lede: 'Cross-platform iOS and Android apps built with React Native: one codebase, well-thought-out features and UX.',
+        lede: 'We build custom mobile apps for businesses in Uzbekistan and abroad. We use React Native: one build for both iOS and Android, with well-thought-out features and UX.',
         forWhom: [
-          'Services customers use every day',
+          'Services customers use often: ordering, booking, delivery, learning',
           'Businesses that want to live on the customer’s phone, not only in a browser',
           'Startups launching a new product',
         ],
@@ -109,33 +177,93 @@ const pages = {
           'App development',
           'Integration with your website, CRM or server',
           'Publishing to Google Play and the App Store (App Store at extra cost)',
-          'Support after release',
+          'Support after release: a month of free bug fixes and a 6-month warranty on serious bugs',
         ],
         timeline: '4–10 weeks',
+        priceTitle: 'How much a mobile app costs',
+        priceFactors: [
+          ['Screens', 'How many screens and user flows need to be designed and built.'],
+          ['Features', 'Phone number sign-in, payments, maps, chat and notifications add work.'],
+          ['Server', 'Whether you already have a server and database or they need to be built.'],
+          ['Integrations', 'Links to a website, CRM, payment and other systems.'],
+        ],
+        examples: [],
+        questions: [
+          {
+            q: 'Will the app work on both iPhone and Android?',
+            a: 'Yes. With React Native we write one codebase for iOS and Android, so you don’t have to order two separate apps.',
+          },
+          {
+            q: 'Will you publish the app to the App Store and Google Play?',
+            a: 'Yes. Publishing to Google Play is included; the App Store costs extra. We tell you the amount up front, together with the total price.',
+          },
+          {
+            q: 'What should come first: a website or an app?',
+            a: 'If clients are only just discovering you, start with a website: people find it in search and open it without installing anything. An app makes sense when people use your service regularly and want it on their phone.',
+            link: { href: '/services/corporate-website', label: 'Business website development' },
+          },
+          {
+            q: 'I only have an idea. Where do I start?',
+            a: 'Tell us what the app should do and who it’s for. We start with a prototype: it shows how everything works, and the logic can still change before development.',
+          },
+        ],
       },
       crm: {
         meta: {
-          title: 'Custom CRM Development & Automation | FluxenWeb',
+          title: 'Custom CRM Development | FluxenWeb',
           description:
-            'CRM systems, admin panels and sales automation built around how your business works. Designed, developed and rolled out. From 20,000,000 UZS. Let’s talk.',
+            'Custom CRM development in Uzbekistan and worldwide: clients, orders, reports, links to your website and Telegram. From 20,000,000 UZS, ready in 3–10 weeks.',
         },
         name: 'CRM & automation',
-        title: ['Custom CRM', 'and business', 'automation'],
-        lede: 'Sales, workflows and client communication automated around how your business works.',
+        title: ['Custom CRM', 'development'],
+        lede: 'We build CRM systems for businesses in Uzbekistan and abroad: clients, orders and reports in one place. We automate sales and routine tasks around how your company already works.',
         forWhom: [
-          'Companies tracking clients and orders in spreadsheets and messengers',
+          'Small and mid-sized businesses tracking clients and orders in spreadsheets and messengers',
+          'Training centres, clinics, salons and car services where bookings and client history matter',
+          'Shops and manufacturers that need to see orders and stock together',
           'Teams that off-the-shelf CRMs don’t fit',
-          'Businesses that want sales and workflows on one screen',
         ],
         includes: [
           'Process review and system design',
           'CRM and admin panel interfaces',
-          'Dashboards and data visualisation',
+          'Dashboards and reports: sales and workflows on one screen',
           'Automation of routine tasks',
-          'Integrations with your website, server and Telegram',
-          'Rollout and support after release',
+          'Integrations on request: your website, server, Telegram',
+          'Rollout and support: a month of free bug fixes and a 6-month warranty on serious bugs',
         ],
         timeline: '3–10 weeks',
+        priceTitle: 'How much a custom CRM costs',
+        priceFactors: [
+          ['Sections', 'Only clients and orders, or stock, production and finance as well.'],
+          ['Staff', 'How many roles there are and what each one sees: sales, management, warehouse.'],
+          ['Automation', 'What the system does by itself: reminders, statuses, calculations.'],
+          ['Integrations', 'Links to your website, Telegram and the software you already use.'],
+        ],
+        examples: [
+          { id: 'lumaCrm', text: 'A garment workshop’s CRM: clients, orders, stock and production. It is connected to the workshop’s website, and data flows both ways.' },
+        ],
+        questions: [
+          {
+            q: 'What is a CRM in simple terms?',
+            a: 'It’s software that keeps all your clients, orders and agreements in one place. You can see who got in touch, what stage an order is at and who is handling it. Nothing gets lost in chats and spreadsheets.',
+          },
+          {
+            q: 'Off-the-shelf or custom CRM: which should I choose?',
+            a: 'An off-the-shelf CRM such as amoCRM or Bitrix24 is quicker to launch and works if your sales process is standard. A custom one makes sense when you would have to reshape your work around a ready product, need your own sections such as production, or want a close link with your website.',
+          },
+          {
+            q: 'Can the CRM be connected to a website and Telegram?',
+            a: 'Yes, if you need it. For example, we can set it up so that a request from the website appears in the CRM right away and a team member gets a Telegram message. Mention it when we discuss the project and we’ll include it in the price.',
+          },
+          {
+            q: 'Can you move our data from Excel into the CRM?',
+            a: 'Yes, at extra cost. It depends on how many spreadsheets you have and how tidy they are, so we give you a price once we’ve seen the files.',
+          },
+          {
+            q: 'How does the rollout work?',
+            a: 'First we look at how you work now and show you a prototype. Then we build the system, connect your website and other services, and put it into use.',
+          },
+        ],
       },
     },
   },

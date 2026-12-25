@@ -3,7 +3,7 @@ import Reveal from '../components/Reveal';
 import { site } from '../config/site';
 import { BRIEF_EVENT } from '../data/pricing';
 import { useLocale } from '../i18n/LocaleContext';
-import { useRoute } from '../RouteContext';
+import { useLocalHref, useRoute } from '../RouteContext';
 import { getCrumbs } from '../routes';
 import styles from './Page.module.css';
 import buttons from '../components/Pricing.module.css';
@@ -137,6 +137,22 @@ export function MoreLink({ href, children }) {
       {children}
       <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
     </a>
+  );
+}
+
+/** Questions and answers inside a Block. `items`: [{ q, a, link? }]. */
+export function Questions({ items }) {
+  const href = useLocalHref();
+  return (
+    <ul className={styles.questions}>
+      {items.map((item) => (
+        <li key={item.q}>
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+          {item.link && <MoreLink href={href(item.link.href)}>{item.link.label}</MoreLink>}
+        </li>
+      ))}
+    </ul>
   );
 }
 
